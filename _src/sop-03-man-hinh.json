@@ -1,0 +1,299 @@
+{
+ "id": "sop-03-man-hinh",
+ "type": "procedure",
+ "source_no": 3,
+ "title": "Thay màn hình QT trụ sạc",
+ "device": "Trụ ChargeCore / màn hình QT",
+ "version": "2026-07-09",
+ "reviewed_by": null,
+ "needs_review": true,
+ "img_verified": false,
+ "source_file": "3__Hướng_dẫn_thay_màn_hình_QT_trụ_ChargeCore.pdf",
+ "tags": [
+  "màn hình",
+  "lcd",
+  "qt screen",
+  "silicon",
+  "thay màn"
+ ],
+ "symptoms": [
+  "Màn hình trụ vỡ / lỗi hiển thị",
+  "Nước vào màn hình"
+ ],
+ "materials": [
+  {
+   "n": "Súng bắn silicon",
+   "req": true
+  },
+  {
+   "n": "Silicon A500 màu đen",
+   "req": true
+  },
+  {
+   "n": "Chìa khoá trụ",
+   "req": true
+  },
+  {
+   "n": "Tua vít / đầu khẩu 6-8 / kìm / bút thử điện",
+   "req": true
+  },
+  {
+   "n": "Rẻ lau + cồn 90 độ",
+   "req": false
+  },
+  {
+   "n": "Dây cáp USB A-A",
+   "req": false
+  },
+  {
+   "n": "Máy tính",
+   "req": false
+  },
+  {
+   "n": "Cáp lấy log Printing",
+   "req": false
+  }
+ ],
+ "steps": [
+  {
+   "id": "s01",
+   "title": "Xác định đúng trụ, chụp ảnh hiện trạng",
+   "safety": false,
+   "actions": [
+    "Đối chiếu tem Seri trụ với ticket",
+    "Chụp ảnh tem Seri và ảnh màn hình lỗi"
+   ],
+   "confirm": "Đã chụp tem Seri + màn hình lỗi",
+   "images": [
+    "img/sop-03-man-hinh/p01_1.jpg",
+    "img/sop-03-man-hinh/p01_2.jpg"
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Mở cửa trụ và TẮT NGUỒN bộ sạc",
+   "safety": true,
+   "actions": [
+    "Mở cửa trụ bằng chìa",
+    "Tắt aptomat/MCCB cấp nguồn bộ sạc",
+    "Kiểm tra bằng bút thử điện trước khi chạm vào board"
+   ],
+   "confirm": "Nguồn đã tắt, đã thử điện",
+   "images": [
+    "img/sop-03-man-hinh/p01_3.jpg",
+    "img/sop-03-man-hinh/p01_4.jpg"
+   ],
+   "errata": "PDF chỉ ghi “tắt nguồn”, không yêu cầu kiểm tra lại bằng bút thử điện."
+  },
+  {
+   "id": "s03",
+   "title": "Mở tấm cover board màn hình",
+   "actions": [
+    "Tháo tấm che bảo vệ board"
+   ],
+   "confirm": "Đã mở cover",
+   "images": [
+    "img/sop-03-man-hinh/p02_1.jpg"
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Chụp ảnh vị trí các dây tín hiệu",
+   "warn": "Bắt buộc. Đây là ảnh duy nhất để lắp lại đúng.",
+   "actions": [
+    "Chụp toàn cảnh board và các jack cắm trước khi tháo bất cứ thứ gì"
+   ],
+   "confirm": "Đã chụp ảnh vị trí dây",
+   "images": [
+    "img/sop-03-man-hinh/p02_2.jpg"
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Tháo các dây tín hiệu giữa màn hình và board LCD",
+   "actions": [
+    "Rút lần lượt từng dây tín hiệu",
+    "Không kéo dây, cầm vào đầu jack"
+   ],
+   "confirm": "Đã tháo hết dây tín hiệu",
+   "images": [
+    "img/sop-03-man-hinh/p02_3.jpg",
+    "img/sop-03-man-hinh/p02_4.jpg",
+    "img/sop-03-man-hinh/p02_5.jpg",
+    "img/sop-03-man-hinh/p02_6.jpg",
+    "img/sop-03-man-hinh/p02_7.jpg",
+    "img/sop-03-man-hinh/p02_8.jpg"
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Mở ốc cố định nguồn, tháo cụm dây nguồn",
+   "actions": [
+    "Dùng tua vít / bút thử điện / tool nhỏ mở ốc cố định nguồn",
+    "Tháo cụm dây tín hiệu và cụm dây nguồn"
+   ],
+   "confirm": "Đã tháo cụm dây nguồn",
+   "images": [
+    "img/sop-03-man-hinh/p03_1.jpg",
+    "img/sop-03-man-hinh/p03_2.jpg"
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Tháo băng dính cố định cáp màn hình",
+   "actions": [
+    "Bóc miếng băng dính giữ cáp"
+   ],
+   "confirm": "Đã bóc băng dính",
+   "images": [
+    "img/sop-03-man-hinh/p03_3.jpg"
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Rút cáp màn hình",
+   "actions": [
+    "Gạt lẫy màu đen về phía mình",
+    "Nhẹ nhàng rút cáp màn hình ra"
+   ],
+   "confirm": "Đã rút cáp màn hình",
+   "warn": "Không rút khi chưa gạt lẫy — sẽ đứt cáp.",
+   "images": [
+    "img/sop-03-man-hinh/p03_4.jpg"
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Mở 4 ốc, nhấc board màn hình",
+   "actions": [
+    "Mở 4 ốc giữ board",
+    "Nhẹ nhàng nhấc board, tháo miếng băng dính đen"
+   ],
+   "confirm": "Đã nhấc board",
+   "images": [
+    "img/sop-03-man-hinh/p03_5.jpg",
+    "img/sop-03-man-hinh/p03_6.jpg"
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Tháo jack cắm phía sau và toàn bộ board nhỏ",
+   "actions": [
+    "Tháo jack cắm nhiều màu phía sau board màn hình",
+    "Tháo board màn hình và các board nhỏ còn lại"
+   ],
+   "confirm": "Đã tháo hết board",
+   "images": [
+    "img/sop-03-man-hinh/p03_7.jpg",
+    "img/sop-03-man-hinh/p03_8.jpg"
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Tháo ốc màn hình và lấy màn hình cũ ra",
+   "actions": [
+    "Tháo toàn bộ ốc màn hình",
+    "Dùng tua vít bẩy dần xung quanh"
+   ],
+   "confirm": "Đã lấy màn hình cũ ra",
+   "images": [
+    "img/sop-03-man-hinh/p04_1.jpg"
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Loại bỏ toàn bộ lớp keo silicon cũ",
+   "actions": [
+    "Cạo sạch silicon cũ",
+    "Lau bằng cồn 90 độ"
+   ],
+   "confirm": "Bề mặt sạch, khô",
+   "images": [
+    "img/sop-03-man-hinh/p04_2.jpg"
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Bôi silicon quanh màn hình mới",
+   "warn": "Bắt buộc. Thiếu silicon ⇒ nước vào ⇒ hỏng lại.",
+   "actions": [
+    "Bôi lớp silicon A500 đen xung quanh viền màn hình mới, hoặc xung quanh trụ"
+   ],
+   "confirm": "Đã bôi silicon lớp trong",
+   "images": [
+    "img/sop-03-man-hinh/p04_3.jpg"
+   ]
+  },
+  {
+   "id": "s14",
+   "title": "Lắp màn hình mới, siết ốc đều tay",
+   "warn": "Bắt buộc. Siết dần từng vòng, không siết chặt một ốc trước.",
+   "actions": [
+    "Lắp màn hình mới vào đúng vị trí ốc",
+    "Siết lần lượt toàn bộ ốc đến khi mặt màn hình ngang bề mặt trụ",
+    "Chụp ảnh lại màn hình mới"
+   ],
+   "confirm": "Màn hình ngang bề mặt trụ",
+   "images": [
+    "img/sop-03-man-hinh/p04_4.jpg",
+    "img/sop-03-man-hinh/p04_5.jpg"
+   ]
+  },
+  {
+   "id": "s15",
+   "title": "Bôi thêm silicon viền ngoài",
+   "warn": "Bắt buộc. Khe giữa màn hình và trụ phải đầy silicon.",
+   "actions": [
+    "Bôi thêm 1 lớp silicon quanh viền ngoài màn hình",
+    "Kiểm tra không còn lỗ hổng"
+   ],
+   "confirm": "Viền ngoài kín silicon",
+   "images": [
+    "img/sop-03-man-hinh/p04_6.jpg"
+   ]
+  },
+  {
+   "id": "s16",
+   "title": "Lắp lại cáp, jack, tấm cover",
+   "actions": [
+    "Lắp lại toàn bộ cáp, jack cắm, dây tín hiệu theo ảnh đã chụp ở bước 4",
+    "Lắp lại tấm cover như ban đầu"
+   ],
+   "confirm": "Đã lắp lại đủ dây và cover",
+   "images": [
+    "img/sop-03-man-hinh/p04_7.jpg"
+   ]
+  },
+  {
+   "id": "s17",
+   "title": "Vệ sinh và lột tấm bọc màn mới",
+   "actions": [
+    "Lau sạch vết silicon bên ngoài bề mặt màn hình",
+    "Lột tấm bọc bảo vệ màn hình mới"
+   ],
+   "confirm": "Màn hình sạch",
+   "images": [
+    "img/sop-03-man-hinh/p04_8.jpg"
+   ]
+  },
+  {
+   "id": "s18",
+   "title": "Bật nguồn và nghiệm thu",
+   "actions": [
+    "Kiểm tra lại toàn bộ dây và các bước",
+    "Bật lại nguồn cho trụ",
+    "Chờ trụ báo xanh",
+    "Đóng toàn bộ cửa, lau vết bẩn"
+   ],
+   "confirm": "Trụ xanh, hoàn tất",
+   "fix": {
+    "h": "Màn hình không lên?",
+    "li": [
+     "Kiểm tra lại cáp màn hình đã cắm hết cữ và gạt lẫy chưa",
+     "Đối chiếu ảnh chụp ở bước 4, có jack nào cắm sai vị trí không",
+     "Màn hình lên nhưng treo logo: chạy SOP Recovery màn hình (sop-06)"
+    ]
+   }
+  }
+ ]
+}

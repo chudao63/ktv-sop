@@ -1,0 +1,170 @@
+{
+ "id": "sop-06-recovery",
+ "type": "procedure",
+ "source_no": 6,
+ "title": "Recovery / phục hồi màn hình QT Screen",
+ "device": "Board QT Screen",
+ "version": "2026-07-09",
+ "reviewed_by": null,
+ "needs_review": true,
+ "img_verified": false,
+ "source_file": "6__Hướng_dẫn_Recovery_màn_hình.pdf",
+ "tags": [
+  "recovery",
+  "qt screen",
+  "authorization key",
+  "phục hồi",
+  "treo logo"
+ ],
+ "symptoms": [
+  "Màn hình treo logo / không vào được giao diện",
+  "Màn hình lỗi phần mềm"
+ ],
+ "see_also": [
+  "ref-phan-loai-tru",
+  "sop-05-firmware"
+ ],
+ "materials": [
+  {
+   "n": "Cáp USB 2 đầu đực (A-A)",
+   "req": true
+  },
+  {
+   "n": "Máy tính Windows",
+   "req": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "pre",
+   "title": "Xác định loại trụ",
+   "actions": [
+    "Xác định công suất kW, loại module, logo in hay LED"
+   ],
+   "confirm": "Đã biết loại trụ",
+   "images": [
+    "img/sop-06-recovery/p01_1.jpg",
+    "img/sop-06-recovery/p01_2.jpg",
+    "img/sop-06-recovery/p01_3.jpg",
+    "img/sop-06-recovery/p01_4.jpg",
+    "img/sop-06-recovery/p01_5.jpg"
+   ]
+  },
+  {
+   "id": "key",
+   "title": "Chụp lại mã Authorization Key TRƯỚC KHI recovery",
+   "warn": "Bắt buộc. Mất mã này thì bước cuối không kết nối được trụ lên nền tảng.",
+   "actions": [
+    "Mở cửa trước trụ",
+    "Ấn liên tiếp 3 lần vào LOGO VINFAST",
+    "Vào Settings → Basic",
+    "Chụp/lưu mã Authorization Key kèm SN trụ"
+   ],
+   "confirm": "Đã lưu Authorization Key theo SN",
+   "images": [
+    "img/sop-06-recovery/p02_1.jpg",
+    "img/sop-06-recovery/p02_2.jpg",
+    "img/sop-06-recovery/p03_1.jpg"
+   ],
+   "fix": {
+    "h": "Màn hình lỗi, không xem được mã?",
+    "li": [
+     "Liên hệ vận hành VinFast xin lại Authorization Key theo SN trụ",
+     "Không tự đoán mã, không dùng mã của trụ khác"
+    ]
+   }
+  },
+  {
+   "id": "cable",
+   "title": "Nối cáp USB A-A giữa board QT Screen và máy tính",
+   "actions": [
+    "Mở cửa bộ sạc, tháo tấm bảo vệ",
+    "Cắm cáp USB 2 đầu đực giữa board QT Screen và máy tính"
+   ],
+   "confirm": "Đã nối cáp",
+   "images": [
+    "img/sop-06-recovery/p04_1.jpg",
+    "img/sop-06-recovery/p04_2.jpg",
+    "img/sop-06-recovery/p04_3.jpg",
+    "img/sop-06-recovery/p04_4.jpg"
+   ]
+  },
+  {
+   "id": "tool",
+   "title": "Tải và giải nén phần mềm Recovery",
+   "actions": [
+    "Mở link Drive, chọn đúng file zip theo loại trụ",
+    "Giải nén, được thư mục recovery"
+   ],
+   "links": [
+    {
+     "t": "Recovery Board QT Screen (Drive)",
+     "u": "https://s.pro.vn/E0Em"
+    }
+   ],
+   "confirm": "Đã có thư mục recovery",
+   "images": [
+    "img/sop-06-recovery/p05_1.jpg",
+    "img/sop-06-recovery/p05_2.jpg"
+   ]
+  },
+  {
+   "id": "run",
+   "title": "Chạy Recovery Assistant",
+   "actions": [
+    "Mở ứng dụng main/recovery",
+    "Nhập SN trụ vào ô s/n",
+    "Bấm nút Recovery",
+    "Chờ tới khi báo Success — màn hình trụ sẽ khởi động lại"
+   ],
+   "confirm": "Phần mềm báo Success",
+   "images": [
+    "img/sop-06-recovery/p06_1.jpg",
+    "img/sop-06-recovery/p06_2.jpg",
+    "img/sop-06-recovery/p07_1.jpg",
+    "img/sop-06-recovery/p07_2.jpg"
+   ],
+   "fix": {
+    "h": "Không báo Success?",
+    "li": [
+     "Kiểm tra cáp USB A-A đã cắm chắc hai đầu",
+     "Chọn sai file zip cho loại trụ — tải lại đúng loại",
+     "Chạy phần mềm với quyền Administrator"
+    ]
+   }
+  },
+  {
+   "id": "restore",
+   "title": "Nạp lại Authorization Key",
+   "actions": [
+    "Mở cửa trước trụ, ấn 3 lần vào LOGO VINFAST",
+    "Vào Settings → Basic",
+    "Nhập lại Authorization Key đã lưu ở bước 2, bấm Apply"
+   ],
+   "confirm": "Biểu tượng OCPP chuyển xanh",
+   "images": [
+    "img/sop-06-recovery/p08_1.jpg",
+    "img/sop-06-recovery/p08_2.jpg",
+    "img/sop-06-recovery/p09_1.jpg"
+   ],
+   "fix": {
+    "h": "OCPP vẫn đỏ?",
+    "li": [
+     "Kiểm tra Charge Point ID có đúng SN trụ không",
+     "Kiểm tra kết nối mạng của trụ",
+     "Sai Authorization Key — xin lại từ vận hành VinFast"
+    ]
+   }
+  },
+  {
+   "id": "fw",
+   "title": "Kiểm tra firmware sau recovery",
+   "actions": [
+    "Vào About → Version",
+    "Nếu firmware cũ, chạy tiếp SOP nâng cấp firmware"
+   ],
+   "confirm": "Firmware đã đúng phiên bản",
+   "goto": "sop-05-firmware"
+  }
+ ]
+}

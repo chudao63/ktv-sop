@@ -1,0 +1,89 @@
+{
+ "id": "sop-09-canh-bao-cua",
+ "type": "procedure",
+ "source_no": 9,
+ "title": "Xử lý cảnh báo cửa trụ sạc",
+ "device": "Trụ 80kW ChargeCore",
+ "version": "2026-07-09",
+ "reviewed_by": null,
+ "needs_review": true,
+ "img_verified": false,
+ "source_file": "9__Xử_lý_sự_cố_cảnh_báo_cảnh_báo_cửa.pdf",
+ "tags": [
+  "cảnh báo cửa",
+  "cảm biến cửa",
+  "kêu",
+  "mã lỗi",
+  "fault detection"
+ ],
+ "symptoms": [
+  "Trụ kêu liên tục",
+  "Cảnh báo cửa không hết dù đã đóng cửa"
+ ],
+ "steps": [
+  {
+   "id": "see",
+   "title": "Xem mã lỗi của trụ",
+   "actions": [
+    "Mở cửa trước trụ (sẽ có tiếng cảnh báo mở cửa)",
+    "Ấn liên tiếp 3 lần vào LOGO VINFAST",
+    "Nhập mật khẩu quản trị",
+    "Firm mới: chọn O&M → Fault detection để xem mã lỗi"
+   ],
+   "confirm": "Đã đọc được mã lỗi",
+   "images": [
+    "img/sop-09-canh-bao-cua/p04_1.jpg",
+    "img/sop-09-canh-bao-cua/p04_2.jpg",
+    "img/sop-09-canh-bao-cua/p05_1.jpg",
+    "img/sop-09-canh-bao-cua/p05_2.jpg"
+   ],
+   "note": "Mật khẩu quản trị xem trong thẻ tra cứu “Mật khẩu & mã truy cập”."
+  },
+  {
+   "id": "cycle",
+   "title": "Mở và đóng lần lượt từng cửa",
+   "actions": [
+    "Mở rồi đóng lại: cửa trước, 2 cửa bên",
+    "Bình thường: mở cửa thì kêu, đóng cửa thì hết cảnh báo"
+   ],
+   "confirm": "Đã thử đủ 3 cửa",
+   "images": [
+    "img/sop-09-canh-bao-cua/p06_1.jpg"
+   ],
+   "note": "Nếu đóng rồi mà vẫn kêu và vẫn tồn cảnh báo ⇒ lỗi cảm biến, sang bước sau."
+  },
+  {
+   "id": "fix",
+   "title": "Chỉnh thanh chắn cảm biến cửa",
+   "actions": [
+    "Tháo ốc ở thanh cảm biến cửa",
+    "Tịnh tiến thanh chắn ra ngoài, chỉnh cho thanh chắn thẳng",
+    "Siết lại ốc"
+   ],
+   "confirm": "Hết cảnh báo cửa",
+   "images": [
+    "img/sop-09-canh-bao-cua/p06_2.jpg",
+    "img/sop-09-canh-bao-cua/p06_3.jpg",
+    "img/sop-09-canh-bao-cua/p06_4.jpg"
+   ],
+   "fix": {
+    "h": "Vẫn còn cảnh báo?",
+    "li": [
+     "Chỉnh lại độ nhô của thanh chắn, thử từng nấc nhỏ",
+     "Cảm biến hỏng — thay cảm biến cửa",
+     "Tạo ticket CCTS kèm ảnh vị trí cảm biến"
+    ]
+   }
+  },
+  {
+   "id": "done",
+   "title": "Nghiệm thu",
+   "actions": [
+    "Đóng toàn bộ cửa",
+    "Xác nhận trụ hết cảnh báo, đèn xanh",
+    "Đính ảnh vào VOMS"
+   ],
+   "confirm": "Trụ xanh, hết cảnh báo"
+  }
+ ]
+}

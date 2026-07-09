@@ -1,0 +1,96 @@
+{
+ "id": "sop-02-share-lan",
+ "type": "procedure",
+ "source_no": 2,
+ "title": "Chia mạng LAN từ máy tính sang trụ",
+ "device": "Windows 10/11",
+ "version": "2026-07-09",
+ "reviewed_by": null,
+ "needs_review": true,
+ "img_verified": false,
+ "source_file": "2_Share_mang_LAN_bằng_máy_tính.docx",
+ "source_warning": "File gốc KHÔNG CÓ CHỮ, chỉ có 7 ảnh chụp màn hình. Toàn bộ lời hướng dẫn dưới đây do Claude suy ra từ ảnh và CHƯA ĐƯỢC KIỂM CHỨNG.",
+ "tags": [
+  "lan",
+  "ethernet",
+  "chia mạng",
+  "internet sharing",
+  "dhcp",
+  "wifi"
+ ],
+ "symptoms": [
+  "Trụ không có mạng",
+  "Cần cấp Internet tạm cho trụ từ laptop"
+ ],
+ "steps": [
+  {
+   "id": "cable",
+   "title": "Nối cáp LAN từ máy tính tới trụ",
+   "actions": [
+    "Cắm cáp LAN vào cổng Ethernet của máy tính và cổng Ethernet của trụ"
+   ],
+   "confirm": "Đã nối cáp"
+  },
+  {
+   "id": "ncpa",
+   "title": "Mở Network Connections",
+   "actions": [
+    "Nhấn Win + R, gõ ncpa.cpl, Enter",
+    "Xác định adapter đang có Internet (Wi-Fi) và adapter nối tới trụ (Ethernet)"
+   ],
+   "confirm": "Thấy cả 2 adapter",
+   "images": [
+    "img/sop-02-share-lan/lan_1.jpg"
+   ]
+  },
+  {
+   "id": "share",
+   "title": "Bật Internet Sharing trên adapter Wi-Fi",
+   "actions": [
+    "Chuột phải vào Wi-Fi → Properties → tab Sharing",
+    "Tích ô 'Allow other network users to connect through this computer's Internet connection'",
+    "Ở 'Home networking connection', chọn adapter Ethernet đang nối tới trụ",
+    "Bấm OK"
+   ],
+   "confirm": "Adapter Ethernet hiện chữ 'Shared'",
+   "images": [
+    "img/sop-02-share-lan/lan_2.jpg",
+    "img/sop-02-share-lan/lan_3.jpg"
+   ]
+  },
+  {
+   "id": "dhcp",
+   "title": "Đặt adapter Ethernet về DHCP",
+   "actions": [
+    "Chuột phải Ethernet → Properties",
+    "Chọn Internet Protocol Version 4 (TCP/IPv4) → Properties",
+    "Chọn 'Obtain an IP address automatically'",
+    "Bấm OK"
+   ],
+   "confirm": "IPv4 ở chế độ tự động",
+   "images": [
+    "img/sop-02-share-lan/lan_4.jpg",
+    "img/sop-02-share-lan/lan_5.jpg",
+    "img/sop-02-share-lan/lan_6.jpg",
+    "img/sop-02-share-lan/lan_7.jpg"
+   ]
+  },
+  {
+   "id": "check",
+   "title": "Kiểm tra trụ có mạng",
+   "actions": [
+    "Chờ 1–2 phút",
+    "Kiểm tra trụ nhận IP / lên CPO"
+   ],
+   "confirm": "Trụ có mạng",
+   "fix": {
+    "h": "Trụ không có mạng?",
+    "li": [
+     "Windows Firewall chặn chia sẻ — thử tắt tạm",
+     "Chọn nhầm adapter ở mục Home networking connection",
+     "Cáp LAN hỏng — đổi cáp"
+    ]
+   }
+  }
+ ]
+}

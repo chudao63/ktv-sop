@@ -1,0 +1,61 @@
+{
+ "id": "ref-phan-loai-tru",
+ "type": "table",
+ "source_no": null,
+ "title": "Phân loại trụ ChargeCore",
+ "device": "Trụ DC",
+ "version": "2026-07-09",
+ "reviewed_by": null,
+ "needs_review": true,
+ "tags": [
+  "phân loại",
+  "logo",
+  "module",
+  "ace",
+  "huawei",
+  "gạt địa chỉ"
+ ],
+ "symptoms": [
+  "Không biết trụ thuộc loại nào",
+  "Cần chọn đúng firmware"
+ ],
+ "intro": "Xác định loại trụ theo 3 yếu tố: công suất (kW), loại module, logo in hay LED. Chọn sai loại ⇒ tải nhầm firmware.",
+ "cols": [
+  "Loại",
+  "Logo",
+  "Module",
+  "Cách cấu hình địa chỉ"
+ ],
+ "rows": [
+  [
+   "1",
+   "Logo in",
+   "ACE",
+   "Gạt địa chỉ trên module"
+  ],
+  [
+   "2.1",
+   "Logo đèn LED",
+   "ACE",
+   "Gạt địa chỉ trên module"
+  ],
+  [
+   "2.2",
+   "Logo đèn LED",
+   "Huawei",
+   "Cấu hình bằng màn hình module (Adr / GrP)"
+  ]
+ ],
+ "images": [
+  "img/sop-05-firmware/p01_1.jpg",
+  "img/sop-05-firmware/p01_2.jpg",
+  "img/sop-05-firmware/p01_3.jpg",
+  "img/sop-05-firmware/p01_4.jpg",
+  "img/sop-05-firmware/p01_5.jpg"
+ ],
+ "used_by": [
+  "sop-05-firmware",
+  "sop-06-recovery",
+  "sop-08-module"
+ ]
+}

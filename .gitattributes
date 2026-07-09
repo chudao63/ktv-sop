@@ -1,0 +1,13 @@
+# index.html là file SINH RA từ build.py — đừng đọc diff, đừng cố merge.
+# Có conflict thì bỏ qua và chạy lại: python build.py
+index.html linguist-generated=true -diff -merge
+
+# Ảnh: nhị phân, không diff
+img/**      binary
+icons/**    binary
+
+# Nguồn sự thật: JSON. Luôn diff bình thường.
+_src/*.json text diff
+*.md        text
+*.js        text
+*.py        text

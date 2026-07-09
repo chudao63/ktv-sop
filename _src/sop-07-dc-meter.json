@@ -1,0 +1,185 @@
+{
+ "id": "sop-07-dc-meter",
+ "type": "procedure",
+ "source_no": 7,
+ "title": "Thay & cài đặt DC Meter",
+ "device": "Eastron DCM230",
+ "version": "2026-07-09",
+ "reviewed_by": "QuVi",
+ "needs_review": false,
+ "source_file": "7__Hướng_dẫn_thay_DC_Meter.pdf",
+ "duplicate_of": "10__Cài_đặt_địa_chỉ_DC_Meter.docx (nội dung giống hệt)",
+ "tags": [
+  "dc meter",
+  "dcm230",
+  "modbus",
+  "shunt",
+  "kwh",
+  "eastron",
+  "đồng hồ"
+ ],
+ "symptoms": [
+  "Sai kWh / sai sản lượng",
+  "Trụ mất kết nối đồng hồ đo"
+ ],
+ "vars": [
+  {
+   "id": "gun",
+   "label": "Đồng hồ này đo súng nào?",
+   "options": [
+    "A",
+    "B"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "safety",
+   "title": "Cắt nguồn và xác nhận an toàn",
+   "safety": true,
+   "actions": [
+    "Cắt aptomat AC đầu vào, ngắt DC output",
+    "Đo lại bằng đồng hồ vạn năng: AC và DC đều 0 V",
+    "Đeo găng cách điện, treo biển đang bảo trì",
+    "Chụp ảnh hiện trạng trước khi tháo"
+   ],
+   "confirm": "Đã cắt nguồn, đo 0 V",
+   "errata": "Tài liệu gốc không có bước an toàn nào. Bước này do đội kỹ thuật bổ sung.",
+   "fix": {
+    "h": "Vẫn còn điện áp?",
+    "li": [
+     "Kiểm tra đúng aptomat của trụ này, không phải trụ bên cạnh",
+     "Tụ DC còn tích điện — chờ 5 phút rồi đo lại",
+     "Vẫn có điện: dừng thao tác, báo CSE khu vực"
+    ]
+   }
+  },
+  {
+   "id": "pas",
+   "title": "Vào giao diện mật khẩu",
+   "note": "Nút 1 = trái, nút 2 = phải (xem ảnh).",
+   "actions": [
+    "Cấp nguồn phụ cho đồng hồ",
+    "Nhấn giữ nút 2 trong 3 giây rồi thả"
+   ],
+   "lcd": "PA5 <hot>0</hot>000",
+   "confirm": "Màn hình hiện PAS 0000",
+   "images": [
+    "img/sop-07-dc-meter/meter_front.jpg",
+    "img/sop-07-dc-meter/pas0000.jpg"
+   ],
+   "errata": "PDF bước (1) ghi lộn thứ tự nút — đúng là giữ nút 2, không phải nút 1.",
+   "fix": {
+    "h": "Không hiện PAS 0000?",
+    "li": [
+     "Đồng hồ chưa có nguồn phụ — kiểm tra 2 chân cấp nguồn phía trên",
+     "Giữ chưa đủ 3 giây hoặc bấm nhầm nút 1",
+     "Màn hình trắng hoàn toàn: đồng hồ lỗi, đổi thiết bị"
+    ]
+   }
+  },
+  {
+   "id": "pwd",
+   "title": "Nhập mật khẩu 1000",
+   "actions": [
+    "Nút 1: tăng giá trị ô đang nhấp nháy",
+    "Nút 2: chuyển sang ô kế tiếp",
+    "Nhập đủ 1000 rồi giữ nút 2 để xác nhận"
+   ],
+   "lcd": "<hot>1</hot>000",
+   "confirm": "Đã vào giao diện cài đặt",
+   "errata": "PDF ghi “nút 1 trong Hình 1” nhưng tài liệu không có Hình 1. Đúng là Hình 2.",
+   "fix": {
+    "h": "Báo sai mật khẩu / tự thoát?",
+    "li": [
+     "Nhập lại, chú ý ô nhấp nháy là ô đang sửa",
+     "Nhập quá chậm, đồng hồ tự thoát sau ~30 giây",
+     "Đồng hồ tháo từ trụ khác có thể đã đổi mật khẩu"
+    ]
+   }
+  },
+  {
+   "id": "addr",
+   "title": "Đặt địa chỉ Modbus theo súng",
+   "needs_var": "gun",
+   "actions": [
+    "Nhấn nút 1 nhiều lần tới khi hiện L 00000000",
+    "Nút 2 để nhảy sang từng bit địa chỉ",
+    "Tại chữ số cuối, nút 1 để tăng lên giá trị cần đặt",
+    "Giữ nút 2 để lưu"
+   ],
+   "lcd": "L0000000<hot>{gun:A=1,B=2}</hot>",
+   "confirm": "Đã lưu địa chỉ",
+   "warn": "Chọn sai súng thì trụ sẽ báo sản lượng của súng kia.",
+   "fix": {
+    "h": "Không tìm thấy mục L 00000000?",
+    "li": [
+     "Nhấn nút 1 tiếp, menu chạy vòng qua nhiều mục",
+     "Đã thoát khỏi giao diện cài đặt — nhập lại mật khẩu",
+     "Lưu không ăn: giữ nút 2 tới khi màn hình chớp một nhịp"
+    ]
+   }
+  },
+  {
+   "id": "ct",
+   "title": "Mở mục tỷ lệ shunt",
+   "actions": [
+    "Từ giao diện cài đặt, nhấn nút 1 để chuyển tới mục tỷ lệ shunt"
+   ],
+   "lcd": "Ct 1:1000",
+   "confirm": "Màn hình hiện Ct 1:1000",
+   "images": [
+    "img/sop-07-dc-meter/ct1000.jpg"
+   ],
+   "fix": {
+    "h": "Không thấy mục Ct?",
+    "li": [
+     "Nhấn nút 1 tiếp cho tới khi menu quay vòng",
+     "Nếu đã thoát ra màn hình đo điện áp, làm lại từ bước nhập mật khẩu"
+    ]
+   }
+  },
+  {
+   "id": "shunt",
+   "title": "Đặt tỷ lệ shunt 1:300",
+   "actions": [
+    "Nhấn giữ nút 2 để mở chế độ sửa",
+    "Dùng nút 1 và nút 2 đổi giá trị thành 300",
+    "Nhấn giữ nút 2 để lưu"
+   ],
+   "lcd": "Ct 1:<hot>300</hot>",
+   "confirm": "Đã lưu, màn hình hiện Ct 1:300",
+   "warn": "1:300 chuẩn cho shunt 300A/75mV. ĐỌC NHÃN shunt đang lắp trước khi lưu. Sai tỷ lệ ⇒ sai kWh toàn bộ, khách hàng bị tính tiền sai.",
+   "errata": "PDF Hình 4 hiển thị Ct 1:1000 nhưng bước (5) yêu cầu đặt 1:300 — dễ gây nhầm.",
+   "fix": {
+    "h": "Nhãn shunt không phải 300A?",
+    "li": [
+     "Shunt 500A/75mV ⇒ 1:500. Shunt 200A ⇒ 1:200",
+     "Nhãn mờ không đọc được: chụp ảnh gửi CSE, không đoán",
+     "Không lưu được: giữ nút 2 lâu hơn, chờ màn hình chớp"
+    ]
+   }
+  },
+  {
+   "id": "verify",
+   "title": "Cấp nguồn và nghiệm thu",
+   "actions": [
+    "Đóng nắp tủ, tháo biển bảo trì, cấp lại nguồn AC",
+    "Chờ trụ khởi động, kiểm tra hết cảnh báo mất kết nối meter",
+    "Sạc thử tối thiểu 2 phút, đối chiếu kWh trụ với số trên đồng hồ",
+    "Chụp ảnh màn hình đồng hồ và màn hình trụ, đính vào VOMS"
+   ],
+   "confirm": "Trụ đọc được đồng hồ",
+   "errata": "Bước nghiệm thu không có trong PDF gốc.",
+   "fix": {
+    "h": "Trụ không đọc được đồng hồ?",
+    "li": [
+     "Sai địa chỉ Modbus — quay lại bước đặt địa chỉ",
+     "Kiểm tra 2 dây RS485 A/B không bị đảo, không lỏng",
+     "Kiểm tra dây shunt đúng cực tính",
+     "Vẫn lỗi sau 3 lần: tạo ticket CCTS kèm ảnh"
+    ]
+   }
+  }
+ ]
+}

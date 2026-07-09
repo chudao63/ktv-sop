@@ -1,0 +1,17 @@
+{
+  "name": "Sổ tay KTV ChargeCore",
+  "short_name": "Sổ tay KTV",
+  "description": "Quy trình hiện trường cho kỹ thuật viên trụ sạc ChargeCore. Chạy offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E7EBEE",
+  "theme_color": "#0B1F33",
+  "lang": "vi",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "ref-mat-khau",
+ "type": "card",
+ "source_no": null,
+ "title": "Mật khẩu & mã truy cập",
+ "device": "Nhiều thiết bị",
+ "version": "2026-07-09",
+ "reviewed_by": null,
+ "needs_review": true,
+ "sensitive": true,
+ "tags": [
+  "mật khẩu",
+  "password",
+  "qwert68",
+  "1000",
+  "authorization key"
+ ],
+ "symptoms": [
+  "Quên mật khẩu vào trụ"
+ ],
+ "blocks": [
+  {
+   "h": "Màn hình trụ (giao diện quản trị)",
+   "rows": [
+    [
+     "Vào giao diện",
+     "Ấn liên tiếp 3 lần vào LOGO VINFAST"
+    ],
+    [
+     "Mật khẩu",
+     "qwert68"
+    ],
+    [
+     "Xem mã lỗi",
+     "O&M → Fault detection"
+    ],
+    [
+     "Xem version",
+     "About → Version"
+    ]
+   ]
+  },
+  {
+   "h": "DC Meter Eastron DCM230",
+   "rows": [
+    [
+     "Vào cài đặt",
+     "Giữ nút 2 (nút phải) 3 giây"
+    ],
+    [
+     "Mật khẩu",
+     "1000"
+    ],
+    [
+     "Địa chỉ súng A / B",
+     "L00000001 / L00000002"
+    ],
+    [
+     "Tỷ lệ shunt (shunt 300A)",
+     "1:300"
+    ]
+   ]
+  },
+  {
+   "h": "Authorization Key",
+   "rows": [
+    [
+     "Xem ở đâu",
+     "Settings → Basic"
+    ],
+    [
+     "Mất mã thì sao",
+     "Liên hệ vận hành VinFast, cấp theo SN trụ"
+    ]
+   ]
+  }
+ ],
+ "warn": "Thẻ này chứa mật khẩu vận hành. Không chia sẻ ra ngoài đội KTV. Cân nhắc bỏ khỏi bản phát hành nếu file được gửi qua Zalo."
+}

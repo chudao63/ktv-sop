@@ -1,0 +1,199 @@
+{
+ "id": "sop-08-module",
+ "type": "procedure",
+ "source_no": 8,
+ "title": "Thay module nguồn (REC)",
+ "device": "Module ACE / Module Huawei",
+ "version": "2026-07-09",
+ "reviewed_by": null,
+ "needs_review": true,
+ "img_verified": false,
+ "source_file": "8__Hướng_dẫn_thay_Module_nguồn.pdf",
+ "tags": [
+  "module",
+  "rec",
+  "powercheck",
+  "ace",
+  "huawei",
+  "e10",
+  "nguồn"
+ ],
+ "symptoms": [
+  "Module báo lỗi E10",
+  "Đèn module đỏ hoặc không sáng",
+  "Trụ sạc yếu / không đạt công suất"
+ ],
+ "vars": [
+  {
+   "id": "mod",
+   "label": "Trụ dùng module loại nào?",
+   "options": [
+    "ACE",
+    "Huawei"
+   ]
+  }
+ ],
+ "see_also": [
+  "ref-phan-loai-tru",
+  "sop-09-canh-bao-cua"
+ ],
+ "materials": [
+  {
+   "n": "Module nguồn thay thế đúng loại",
+   "req": true
+  },
+  {
+   "n": "Tua vít",
+   "req": true
+  },
+  {
+   "n": "Điện thoại quay video",
+   "req": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "door",
+   "title": "Mở cửa và loại bỏ cảnh báo cửa",
+   "actions": [
+    "Mở cửa trước và cửa module",
+    "Loại bỏ cảnh báo cửa (kéo cảm biến cửa ra, hoặc gạt lẫy cửa xuống bằng tua vít)",
+    "Nhớ gạt về như cũ khi đóng cửa"
+   ],
+   "confirm": "Trụ hết cảnh báo mở cửa",
+   "images": [
+    "img/sop-08-module/p02_1.jpg",
+    "img/sop-08-module/p02_2.jpg",
+    "img/sop-08-module/p02_3.jpg",
+    "img/sop-08-module/p02_4.jpg",
+    "img/sop-08-module/p02_5.jpg"
+   ],
+   "warn": "Còn cảnh báo cửa thì không chạy được PowerCheck.",
+   "goto_hint": "Chi tiết xử lý cảnh báo cửa: xem sop-09"
+  },
+  {
+   "id": "pc1",
+   "title": "PowerCheck lần 1 — xác định module lỗi",
+   "actions": [
+    "Xác nhận trụ không còn lỗi nào (cảnh báo cửa, dừng khẩn cấp…)",
+    "Tắt RCBO, MCB, MCCB rồi bật lại",
+    "Để cửa module mở để quan sát",
+    "Quay video quá trình module tự chạy PowerCheck"
+   ],
+   "confirm": "Đã xác định đúng module lỗi",
+   "images": [
+    "img/sop-08-module/p03_1.jpg",
+    "img/sop-08-module/p03_2.jpg",
+    "img/sop-08-module/p03_3.jpg",
+    "img/sop-08-module/p03_4.jpg",
+    "img/sop-08-module/p04_1.jpg",
+    "img/sop-08-module/p04_2.jpg",
+    "img/sop-08-module/p04_3.jpg",
+    "img/sop-08-module/p04_4.jpg",
+    "img/sop-08-module/p04_5.jpg"
+   ],
+   "note": "Huawei: nhìn mã lỗi trên LED (ví dụ E10). ACE: đèn tín hiệu đỏ hoặc không sáng."
+  },
+  {
+   "id": "off",
+   "title": "Tắt nguồn và tháo module lỗi",
+   "safety": true,
+   "actions": [
+    "Tắt RCBO, MCB và MCCB",
+    "Chờ và kiểm tra hết điện áp",
+    "Tháo ốc vít bắt module, rút module hỏng ra",
+    "Chụp ảnh SN module cũ và SN module mới"
+   ],
+   "confirm": "Đã tháo module, đã chụp 2 SN",
+   "images": [
+    "img/sop-08-module/p05_1.jpg",
+    "img/sop-08-module/p05_2.jpg"
+   ],
+   "errata": "PDF không yêu cầu kiểm tra hết điện áp sau khi tắt aptomat."
+  },
+  {
+   "id": "in",
+   "title": "Lắp module mới",
+   "actions": [
+    "Đẩy module mới vào khe",
+    "Bắt TOÀN BỘ ốc vít cho module"
+   ],
+   "confirm": "Module mới đã bắt đủ ốc",
+   "images": [
+    "img/sop-08-module/p05_3.jpg",
+    "img/sop-08-module/p05_4.jpg",
+    "img/sop-08-module/p05_5.jpg"
+   ]
+  },
+  {
+   "id": "addr_ace",
+   "title": "Gạt địa chỉ module ACE",
+   "when": {
+    "mod": "ACE"
+   },
+   "actions": [
+    "Gạt địa chỉ theo đúng hướng dẫn in trên module",
+    "Vị trí 1 → địa chỉ 1, vị trí 2 → địa chỉ 2",
+    "Bật lại nguồn module"
+   ],
+   "confirm": "Đã gạt địa chỉ đúng vị trí",
+   "images": [
+    "img/sop-08-module/p06_1.jpg"
+   ]
+  },
+  {
+   "id": "addr_hw",
+   "title": "Cài địa chỉ module Huawei",
+   "when": {
+    "mod": "Huawei"
+   },
+   "actions": [
+    "Bật nguồn lại trụ (xác nhận trụ không báo lỗi)",
+    "Nhấn ↑ hoặc ↓ để chuyển màn hình sang giao diện 'Adr'",
+    "Nhấn giữ ↑ hoặc ↓ khoảng 3 giây rồi thả — số sẽ nhấp nháy",
+    "Nhấn ↑/↓ để đổi giá trị khớp với số ghi bên cạnh ngăn module",
+    "Nhấn giữ ▼ khoảng 3 giây để lưu — số ngừng nhấp nháy là xong"
+   ],
+   "confirm": "Adr và GrP khớp vị trí (001 cho vị trí 1, 002 cho vị trí 2)",
+   "images": [
+    "img/sop-08-module/p06_2.jpg",
+    "img/sop-08-module/p06_3.jpg",
+    "img/sop-08-module/p08_1.jpg",
+    "img/sop-08-module/p08_2.jpg",
+    "img/sop-08-module/p08_3.jpg",
+    "img/sop-08-module/p08_4.jpg"
+   ]
+  },
+  {
+   "id": "pc2",
+   "title": "PowerCheck lần 2 — nghiệm thu module mới",
+   "actions": [
+    "Bật nguồn lại trụ",
+    "Quay video quá trình PowerCheck",
+    "Huawei: cả 2 module đạt 150V. ACE: quạt quay, cả 2 đèn báo xanh"
+   ],
+   "confirm": "Cả 2 module chạy bình thường",
+   "images": [
+    "img/sop-08-module/p09_1.jpg"
+   ]
+  },
+  {
+   "id": "close",
+   "title": "Reset trụ và đóng cửa",
+   "actions": [
+    "Gạt lẫy/cảm biến cửa về vị trí cũ",
+    "Đóng toàn bộ cửa",
+    "Reset trụ, xác nhận trụ xanh",
+    "Đính video PowerCheck và ảnh SN vào VOMS"
+   ],
+   "confirm": "Trụ xanh, đã đóng đủ cửa",
+   "fix": {
+    "h": "Trụ vẫn báo cảnh báo cửa?",
+    "li": [
+     "Chưa gạt cảm biến/lẫy cửa về vị trí cũ",
+     "Thanh chắn cảm biến bị lệch — xem sop-09 bước chỉnh thanh chắn"
+    ]
+   }
+  }
+ ]
+}

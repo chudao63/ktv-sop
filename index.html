@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay KTV — ChargeCore</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1F33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --ink:#0B1F33; --ink2:#4A5C6E; --panel:#fff; --field:#E7EBEE; --rail:#C6CFD6;
+  --lcd-bg:#1A2129; --lcd-on:#8CE99A; --lcd-red:#FF6B6B;
+  --hazard:#FFC300; --ok:#0F8A5F; --stop:#C1352B;
+  --sh:0 1px 0 rgba(11,31,51,.07), 0 6px 20px rgba(11,31,51,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--field);color:var(--ink);
+ font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{padding:16px 18px 12px;background:var(--panel);border-bottom:1px solid var(--rail);
+ position:sticky;top:0;z-index:5}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+h1{margin:3px 0 0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+main{flex:1;padding:16px}
+.card{background:var(--panel);border-radius:14px;box-shadow:var(--sh);overflow:hidden;margin-bottom:12px}
+h2{margin:6px 0 0;font-size:20px;line-height:1.25}
+p{margin:0 0 12px} .lede{color:var(--ink2)}
+
+/* home */
+#q{width:100%;padding:15px 16px;border:2px solid var(--rail);border-radius:12px;font:16px inherit;background:#fff}
+#q:focus{outline:none;border-color:var(--ink)}
+.sect{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:700;margin:20px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 13px;border:1.5px solid var(--rail);background:#fff;border-radius:99px;
+ font:600 13px inherit;color:var(--ink2);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;background:#fff;border:0;
+ border-bottom:1px solid var(--field);text-align:left;font:inherit;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:15px;font-weight:700}
+.row .t small{color:var(--ink2);font-size:12.5px}
+.badge{font:700 10px/1 inherit;letter-spacing:.06em;text-transform:uppercase;
+ padding:5px 7px;border-radius:5px;white-space:nowrap}
+.b-proc{background:#EAF3FF;color:#1D4E89} .b-card{background:#F1EDFB;color:#5A3FA0}
+.b-table{background:#E9F6F1;color:#0F6B4F}
+.flag{font-size:11px;color:#8A6D00;background:#FFF6DA;padding:3px 6px;border-radius:4px;font-weight:700}
+.empty{padding:30px 18px;text-align:center;color:var(--ink2)}
+
+/* step */
+.stepno{font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--ink2)}
+.rail{display:flex;gap:3px;margin-top:12px}
+.tick{flex:1;height:5px;border-radius:99px;background:var(--rail)}
+.tick.done{background:var(--ok)} .tick.now{background:var(--ink)}
+.body{padding:14px 18px 18px}
+.head{padding:16px 18px 0}
+ol.sub{margin:0 0 12px;padding-left:20px} ol.sub li{margin-bottom:7px}
+kbd{display:inline-block;min-width:26px;text-align:center;background:var(--ink);color:#fff;
+ border-radius:6px;font:700 13px/22px ui-monospace,Menlo,monospace;padding:0 6px}
+.lcd{background:var(--lcd-bg);border-radius:10px;padding:16px 12px;margin:0 0 14px;text-align:center;
+ box-shadow:inset 0 2px 10px rgba(0,0,0,.5)}
+.lcd-cap{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6B7A88;margin-bottom:9px;font-weight:700}
+.seg{font:700 32px/1 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;letter-spacing:.13em;
+ color:var(--lcd-on);text-shadow:0 0 14px rgba(140,233,154,.4)}
+.seg hot{color:var(--lcd-red);text-shadow:0 0 14px rgba(255,107,107,.5)}
+.gal{display:grid;gap:8px;margin:0 0 14px}
+.gal.n2{grid-template-columns:1fr 1fr} .gal.n3{grid-template-columns:1fr 1fr 1fr}
+.gal img{width:100%;border-radius:9px;border:1px solid var(--rail);background:#fff;display:block;cursor:zoom-in}
+.note{border-left:4px solid var(--rail);padding:10px 12px;border-radius:0 8px 8px 0;background:#F4F7F9;
+ font-size:14px;margin:0 0 12px}
+.note.warn{border-color:var(--hazard);background:#FFF9E6}
+.note.stop{border-color:var(--stop);background:#FDF0EF}
+.note.errata{border-color:#7A5CC6;background:#F4F0FC;font-size:13px}
+.note strong{display:block;margin-bottom:2px}
+.note a{color:inherit}
+.mats label{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--field);cursor:pointer}
+.mats input{width:22px;height:22px;margin:0;flex:none}
+.req{color:var(--stop);font-weight:700;font-size:12px}
+.pick{display:flex;gap:10px;margin:0 0 14px}
+.pick button{flex:1;padding:14px 8px;border:2px solid var(--rail);background:#fff;border-radius:10px;
+ font:700 15px inherit;color:var(--ink2);cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.acts{display:flex;flex-direction:column;gap:8px;padding:0 18px 18px}
+button.act{width:100%;padding:16px;border:0;border-radius:12px;font:700 16px inherit;cursor:pointer}
+.go{background:var(--ok);color:#fff} .go:disabled{background:var(--rail);color:#8A97A3}
+.no{background:#fff;color:var(--stop);border:2px solid var(--stop)}
+.lnk{background:none;border:0;color:var(--ink2);font:600 14px inherit;padding:12px;cursor:pointer;text-decoration:underline}
+.fix{display:none;padding:0 18px 18px} .fix.on{display:block}
+.fix-in{background:#FDF0EF;border-radius:12px;padding:14px 16px}
+.fix h3{margin:0 0 8px;font-size:15px;color:var(--stop)}
+.fix ul{margin:0;padding-left:18px;font-size:14px} .fix li{margin-bottom:6px}
+textarea{width:100%;border:1.5px solid var(--rail);border-radius:9px;padding:10px;font:14px inherit;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--field)}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+tbody tr:nth-child(odd){background:#FAFBFC}
+.blk h3{margin:16px 0 6px;font-size:14px;letter-spacing:.02em}
+pre.log{text-align:left;background:var(--lcd-bg);color:#D3DCE4;border-radius:10px;padding:14px;
+ font:12px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:14px 0}
+.mark{width:54px;height:54px;border-radius:50%;background:var(--ok);color:#fff;font-size:29px;line-height:54px;margin:0 auto 12px}
+#lb{position:fixed;inset:0;background:rgba(6,14,22,.94);display:none;z-index:50;
+ align-items:center;justify-content:center;padding:12px}
+#lb.on{display:flex} #lb img{max-width:100%;max-height:100%;border-radius:8px}
+button:focus-visible{outline:3px solid #2F80ED;outline-offset:2px}
+#off{display:none;background:var(--hazard);color:#3D2E00;font:700 13px inherit;
+ text-align:center;padding:8px 12px}
+#off.on{display:block}
+.dl{padding:14px 16px}
+.dl .bar{height:8px;border-radius:99px;background:var(--field);overflow:hidden;margin:10px 0 6px}
+.dl .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+.dl small{color:var(--ink2);font-size:12.5px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="off">Đang ngoại tuyến — chữ vẫn đọc được, ảnh chưa tải sẽ không hiện</div>
+  <header>
+    <div class="eyebrow" id="crumb">ChargeCore · Sổ tay hiện trường</div>
+    <h1 id="h1">Sổ tay KTV</h1>
+    <div class="rail" id="rail" hidden></div>
+  </header>
+  <main id="app"></main>
+</div>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+
+<script>
+const DB = {"sops":[{"id":"sop-07-dc-meter","type":"procedure","title":"Thay & cài đặt DC Meter","device":"Eastron DCM230","tags":["dc meter","dcm230","modbus","shunt","kwh","eastron","đồng hồ"],"symptoms":["Sai kWh / sai sản lượng","Trụ mất kết nối đồng hồ đo"],"source_no":7,"needs_review":false},{"id":"sop-03-man-hinh","type":"procedure","title":"Thay màn hình QT trụ sạc","device":"Trụ ChargeCore / màn hình QT","tags":["màn hình","lcd","qt screen","silicon","thay màn"],"symptoms":["Màn hình trụ vỡ / lỗi hiển thị","Nước vào màn hình"],"source_no":3,"needs_review":true},{"id":"sop-05-firmware","type":"procedure","title":"Nâng cấp Firmware OCPP & SECC","device":"Board OCPP, board SECC","tags":["firmware","upfirm","ocpp","secc","usb","update"],"symptoms":["Firmware cũ cần nâng cấp","Sau khi Recovery màn hình"],"source_no":5,"needs_review":true},{"id":"sop-06-recovery","type":"procedure","title":"Recovery / phục hồi màn hình QT Screen","device":"Board QT Screen","tags":["recovery","qt screen","authorization key","phục hồi","treo logo"],"symptoms":["Màn hình treo logo / không vào được giao diện","Màn hình lỗi phần mềm"],"source_no":6,"needs_review":true},{"id":"sop-08-module","type":"procedure","title":"Thay module nguồn (REC)","device":"Module ACE / Module Huawei","tags":["module","rec","powercheck","ace","huawei","e10","nguồn"],"symptoms":["Module báo lỗi E10","Đèn module đỏ hoặc không sáng","Trụ sạc yếu / không đạt công suất"],"source_no":8,"needs_review":true},{"id":"sop-09-canh-bao-cua","type":"procedure","title":"Xử lý cảnh báo cửa trụ sạc","device":"Trụ 80kW ChargeCore","tags":["cảnh báo cửa","cảm biến cửa","kêu","mã lỗi","fault detection"],"symptoms":["Trụ kêu liên tục","Cảnh báo cửa không hết dù đã đóng cửa"],"source_no":9,"needs_review":true},{"id":"sop-11a-offline-ac22","type":"procedure","title":"Cấu hình OFFLINE — trụ AC 22kW","device":"ChargeCore AC 22kW","tags":["offline","22kw","ac","nhượng quyền","home charger","upper computer","lan"],"symptoms":["Trụ nhượng quyền cá nhân cần chạy offline"],"source_no":11,"needs_review":true},{"id":"sop-11b-offline-dc","type":"procedure","title":"Cấu hình OFFLINE — trụ DC CoreMini","device":"ChargeCore DC CoreMini","tags":["offline","coremini","dc","ocpp","firmware offline"],"symptoms":["Trụ DC CoreMini cần chạy offline"],"source_no":11,"needs_review":true},{"id":"sop-02-share-lan","type":"procedure","title":"Chia mạng LAN từ máy tính sang trụ","device":"Windows 10/11","tags":["lan","ethernet","chia mạng","internet sharing","dhcp","wifi"],"symptoms":["Trụ không có mạng","Cần cấp Internet tạm cho trụ từ laptop"],"source_no":2,"needs_review":true},{"id":"ref-mat-khau","type":"card","title":"Mật khẩu & mã truy cập","device":"Nhiều thiết bị","tags":["mật khẩu","password","qwert68","1000","authorization key"],"symptoms":["Quên mật khẩu vào trụ"],"source_no":null,"needs_review":true},{"id":"ref-phan-loai-tru","type":"table","title":"Phân loại trụ ChargeCore","device":"Trụ DC","tags":["phân loại","logo","module","ace","huawei","gạt địa chỉ"],"symptoms":["Không biết trụ thuộc loại nào","Cần chọn đúng firmware"],"source_no":null,"needs_review":true}],"data":{"sop-07-dc-meter":{"id":"sop-07-dc-meter","type":"procedure","source_no":7,"title":"Thay & cài đặt DC Meter","device":"Eastron DCM230","version":"2026-07-09","reviewed_by":"QuVi","needs_review":false,"source_file":"7__Hướng_dẫn_thay_DC_Meter.pdf","duplicate_of":"10__Cài_đặt_địa_chỉ_DC_Meter.docx (nội dung giống hệt)","tags":["dc meter","dcm230","modbus","shunt","kwh","eastron","đồng hồ"],"symptoms":["Sai kWh / sai sản lượng","Trụ mất kết nối đồng hồ đo"],"vars":[{"id":"gun","label":"Đồng hồ này đo súng nào?","options":["A","B"]}],"steps":[{"id":"safety","title":"Cắt nguồn và xác nhận an toàn","safety":true,"actions":["Cắt aptomat AC đầu vào, ngắt DC output","Đo lại bằng đồng hồ vạn năng: AC và DC đều 0 V","Đeo găng cách điện, treo biển đang bảo trì","Chụp ảnh hiện trạng trước khi tháo"],"confirm":"Đã cắt nguồn, đo 0 V","errata":"Tài liệu gốc không có bước an toàn nào. Bước này do đội kỹ thuật bổ sung.","fix":{"h":"Vẫn còn điện áp?","li":["Kiểm tra đúng aptomat của trụ này, không phải trụ bên cạnh","Tụ DC còn tích điện — chờ 5 phút rồi đo lại","Vẫn có điện: dừng thao tác, báo CSE khu vực"]}},{"id":"pas","title":"Vào giao diện mật khẩu","note":"Nút 1 = trái, nút 2 = phải (xem ảnh).","actions":["Cấp nguồn phụ cho đồng hồ","Nhấn giữ nút 2 trong 3 giây rồi thả"],"lcd":"PA5 <hot>0</hot>000","confirm":"Màn hình hiện PAS 0000","images":["img/sop-07-dc-meter/meter_front.jpg","img/sop-07-dc-meter/pas0000.jpg"],"errata":"PDF bước (1) ghi lộn thứ tự nút — đúng là giữ nút 2, không phải nút 1.","fix":{"h":"Không hiện PAS 0000?","li":["Đồng hồ chưa có nguồn phụ — kiểm tra 2 chân cấp nguồn phía trên","Giữ chưa đủ 3 giây hoặc bấm nhầm nút 1","Màn hình trắng hoàn toàn: đồng hồ lỗi, đổi thiết bị"]}},{"id":"pwd","title":"Nhập mật khẩu 1000","actions":["Nút 1: tăng giá trị ô đang nhấp nháy","Nút 2: chuyển sang ô kế tiếp","Nhập đủ 1000 rồi giữ nút 2 để xác nhận"],"lcd":"<hot>1</hot>000","confirm":"Đã vào giao diện cài đặt","errata":"PDF ghi “nút 1 trong Hình 1” nhưng tài liệu không có Hình 1. Đúng là Hình 2.","fix":{"h":"Báo sai mật khẩu / tự thoát?","li":["Nhập lại, chú ý ô nhấp nháy là ô đang sửa","Nhập quá chậm, đồng hồ tự thoát sau ~30 giây","Đồng hồ tháo từ trụ khác có thể đã đổi mật khẩu"]}},{"id":"addr","title":"Đặt địa chỉ Modbus theo súng","needs_var":"gun","actions":["Nhấn nút 1 nhiều lần tới khi hiện L 00000000","Nút 2 để nhảy sang từng bit địa chỉ","Tại chữ số cuối, nút 1 để tăng lên giá trị cần đặt","Giữ nút 2 để lưu"],"lcd":"L0000000<hot>{gun:A=1,B=2}</hot>","confirm":"Đã lưu địa chỉ","warn":"Chọn sai súng thì trụ sẽ báo sản lượng của súng kia.","fix":{"h":"Không tìm thấy mục L 00000000?","li":["Nhấn nút 1 tiếp, menu chạy vòng qua nhiều mục","Đã thoát khỏi giao diện cài đặt — nhập lại mật khẩu","Lưu không ăn: giữ nút 2 tới khi màn hình chớp một nhịp"]}},{"id":"ct","title":"Mở mục tỷ lệ shunt","actions":["Từ giao diện cài đặt, nhấn nút 1 để chuyển tới mục tỷ lệ shunt"],"lcd":"Ct 1:1000","confirm":"Màn hình hiện Ct 1:1000","images":["img/sop-07-dc-meter/ct1000.jpg"],"fix":{"h":"Không thấy mục Ct?","li":["Nhấn nút 1 tiếp cho tới khi menu quay vòng","Nếu đã thoát ra màn hình đo điện áp, làm lại từ bước nhập mật khẩu"]}},{"id":"shunt","title":"Đặt tỷ lệ shunt 1:300","actions":["Nhấn giữ nút 2 để mở chế độ sửa","Dùng nút 1 và nút 2 đổi giá trị thành 300","Nhấn giữ nút 2 để lưu"],"lcd":"Ct 1:<hot>300</hot>","confirm":"Đã lưu, màn hình hiện Ct 1:300","warn":"1:300 chuẩn cho shunt 300A/75mV. ĐỌC NHÃN shunt đang lắp trước khi lưu. Sai tỷ lệ ⇒ sai kWh toàn bộ, khách hàng bị tính tiền sai.","errata":"PDF Hình 4 hiển thị Ct 1:1000 nhưng bước (5) yêu cầu đặt 1:300 — dễ gây nhầm.","fix":{"h":"Nhãn shunt không phải 300A?","li":["Shunt 500A/75mV ⇒ 1:500. Shunt 200A ⇒ 1:200","Nhãn mờ không đọc được: chụp ảnh gửi CSE, không đoán","Không lưu được: giữ nút 2 lâu hơn, chờ màn hình chớp"]}},{"id":"verify","title":"Cấp nguồn và nghiệm thu","actions":["Đóng nắp tủ, tháo biển bảo trì, cấp lại nguồn AC","Chờ trụ khởi động, kiểm tra hết cảnh báo mất kết nối meter","Sạc thử tối thiểu 2 phút, đối chiếu kWh trụ với số trên đồng hồ","Chụp ảnh màn hình đồng hồ và màn hình trụ, đính vào VOMS"],"confirm":"Trụ đọc được đồng hồ","errata":"Bước nghiệm thu không có trong PDF gốc.","fix":{"h":"Trụ không đọc được đồng hồ?","li":["Sai địa chỉ Modbus — quay lại bước đặt địa chỉ","Kiểm tra 2 dây RS485 A/B không bị đảo, không lỏng","Kiểm tra dây shunt đúng cực tính","Vẫn lỗi sau 3 lần: tạo ticket CCTS kèm ảnh"]}}]},"sop-03-man-hinh":{"id":"sop-03-man-hinh","type":"procedure","source_no":3,"title":"Thay màn hình QT trụ sạc","device":"Trụ ChargeCore / màn hình QT","version":"2026-07-09","reviewed_by":null,"needs_review":true,"img_verified":false,"source_file":"3__Hướng_dẫn_thay_màn_hình_QT_trụ_ChargeCore.pdf","tags":["màn hình","lcd","qt screen","silicon","thay màn"],"symptoms":["Màn hình trụ vỡ / lỗi hiển thị","Nước vào màn hình"],"materials":[{"n":"Súng bắn silicon","req":true},{"n":"Silicon A500 màu đen","req":true},{"n":"Chìa khoá trụ","req":true},{"n":"Tua vít / đầu khẩu 6-8 / kìm / bút thử điện","req":true},{"n":"Rẻ lau + cồn 90 độ","req":false},{"n":"Dây cáp USB A-A","req":false},{"n":"Máy tính","req":false},{"n":"Cáp lấy log Printing","req":false}],"steps":[{"id":"s01","title":"Xác định đúng trụ, chụp ảnh hiện trạng","safety":false,"actions":["Đối chiếu tem Seri trụ với ticket","Chụp ảnh tem Seri và ảnh màn hình lỗi"],"confirm":"Đã chụp tem Seri + màn hình lỗi","images":["img/sop-03-man-hinh/p01_1.jpg","img/sop-03-man-hinh/p01_2.jpg"]},{"id":"s02","title":"Mở cửa trụ và TẮT NGUỒN bộ sạc","safety":true,"actions":["Mở cửa trụ bằng chìa","Tắt aptomat/MCCB cấp nguồn bộ sạc","Kiểm tra bằng bút thử điện trước khi chạm vào board"],"confirm":"Nguồn đã tắt, đã thử điện","images":["img/sop-03-man-hinh/p01_3.jpg","img/sop-03-man-hinh/p01_4.jpg"],"errata":"PDF chỉ ghi “tắt nguồn”, không yêu cầu kiểm tra lại bằng bút thử điện."},{"id":"s03","title":"Mở tấm cover board màn hình","actions":["Tháo tấm che bảo vệ board"],"confirm":"Đã mở cover","images":["img/sop-03-man-hinh/p02_1.jpg"]},{"id":"s04","title":"Chụp ảnh vị trí các dây tín hiệu","warn":"Bắt buộc. Đây là ảnh duy nhất để lắp lại đúng.","actions":["Chụp toàn cảnh board và các jack cắm trước khi tháo bất cứ thứ gì"],"confirm":"Đã chụp ảnh vị trí dây","images":["img/sop-03-man-hinh/p02_2.jpg"]},{"id":"s05","title":"Tháo các dây tín hiệu giữa màn hình và board LCD","actions":["Rút lần lượt từng dây tín hiệu","Không kéo dây, cầm vào đầu jack"],"confirm":"Đã tháo hết dây tín hiệu","images":["img/sop-03-man-hinh/p02_3.jpg","img/sop-03-man-hinh/p02_4.jpg","img/sop-03-man-hinh/p02_5.jpg","img/sop-03-man-hinh/p02_6.jpg","img/sop-03-man-hinh/p02_7.jpg","img/sop-03-man-hinh/p02_8.jpg"]},{"id":"s06","title":"Mở ốc cố định nguồn, tháo cụm dây nguồn","actions":["Dùng tua vít / bút thử điện / tool nhỏ mở ốc cố định nguồn","Tháo cụm dây tín hiệu và cụm dây nguồn"],"confirm":"Đã tháo cụm dây nguồn","images":["img/sop-03-man-hinh/p03_1.jpg","img/sop-03-man-hinh/p03_2.jpg"]},{"id":"s07","title":"Tháo băng dính cố định cáp màn hình","actions":["Bóc miếng băng dính giữ cáp"],"confirm":"Đã bóc băng dính","images":["img/sop-03-man-hinh/p03_3.jpg"]},{"id":"s08","title":"Rút cáp màn hình","actions":["Gạt lẫy màu đen về phía mình","Nhẹ nhàng rút cáp màn hình ra"],"confirm":"Đã rút cáp màn hình","warn":"Không rút khi chưa gạt lẫy — sẽ đứt cáp.","images":["img/sop-03-man-hinh/p03_4.jpg"]},{"id":"s09","title":"Mở 4 ốc, nhấc board màn hình","actions":["Mở 4 ốc giữ board","Nhẹ nhàng nhấc board, tháo miếng băng dính đen"],"confirm":"Đã nhấc board","images":["img/sop-03-man-hinh/p03_5.jpg","img/sop-03-man-hinh/p03_6.jpg"]},{"id":"s10","title":"Tháo jack cắm phía sau và toàn bộ board nhỏ","actions":["Tháo jack cắm nhiều màu phía sau board màn hình","Tháo board màn hình và các board nhỏ còn lại"],"confirm":"Đã tháo hết board","images":["img/sop-03-man-hinh/p03_7.jpg","img/sop-03-man-hinh/p03_8.jpg"]},{"id":"s11","title":"Tháo ốc màn hình và lấy màn hình cũ ra","actions":["Tháo toàn bộ ốc màn hình","Dùng tua vít bẩy dần xung quanh"],"confirm":"Đã lấy màn hình cũ ra","images":["img/sop-03-man-hinh/p04_1.jpg"]},{"id":"s12","title":"Loại bỏ toàn bộ lớp keo silicon cũ","actions":["Cạo sạch silicon cũ","Lau bằng cồn 90 độ"],"confirm":"Bề mặt sạch, khô","images":["img/sop-03-man-hinh/p04_2.jpg"]},{"id":"s13","title":"Bôi silicon quanh màn hình mới","warn":"Bắt buộc. Thiếu silicon ⇒ nước vào ⇒ hỏng lại.","actions":["Bôi lớp silicon A500 đen xung quanh viền màn hình mới, hoặc xung quanh trụ"],"confirm":"Đã bôi silicon lớp trong","images":["img/sop-03-man-hinh/p04_3.jpg"]},{"id":"s14","title":"Lắp màn hình mới, siết ốc đều tay","warn":"Bắt buộc. Siết dần từng vòng, không siết chặt một ốc trước.","actions":["Lắp màn hình mới vào đúng vị trí ốc","Siết lần lượt toàn bộ ốc đến khi mặt màn hình ngang bề mặt trụ","Chụp ảnh lại màn hình mới"],"confirm":"Màn hình ngang bề mặt trụ","images":["img/sop-03-man-hinh/p04_4.jpg","img/sop-03-man-hinh/p04_5.jpg"]},{"id":"s15","title":"Bôi thêm silicon viền ngoài","warn":"Bắt buộc. Khe giữa màn hình và trụ phải đầy silicon.","actions":["Bôi thêm 1 lớp silicon quanh viền ngoài màn hình","Kiểm tra không còn lỗ hổng"],"confirm":"Viền ngoài kín silicon","images":["img/sop-03-man-hinh/p04_6.jpg"]},{"id":"s16","title":"Lắp lại cáp, jack, tấm cover","actions":["Lắp lại toàn bộ cáp, jack cắm, dây tín hiệu theo ảnh đã chụp ở bước 4","Lắp lại tấm cover như ban đầu"],"confirm":"Đã lắp lại đủ dây và cover","images":["img/sop-03-man-hinh/p04_7.jpg"]},{"id":"s17","title":"Vệ sinh và lột tấm bọc màn mới","actions":["Lau sạch vết silicon bên ngoài bề mặt màn hình","Lột tấm bọc bảo vệ màn hình mới"],"confirm":"Màn hình sạch","images":["img/sop-03-man-hinh/p04_8.jpg"]},{"id":"s18","title":"Bật nguồn và nghiệm thu","actions":["Kiểm tra lại toàn bộ dây và các bước","Bật lại nguồn cho trụ","Chờ trụ báo xanh","Đóng toàn bộ cửa, lau vết bẩn"],"confirm":"Trụ xanh, hoàn tất","fix":{"h":"Màn hình không lên?","li":["Kiểm tra lại cáp màn hình đã cắm hết cữ và gạt lẫy chưa","Đối chiếu ảnh chụp ở bước 4, có jack nào cắm sai vị trí không","Màn hình lên nhưng treo logo: chạy SOP Recovery màn hình (sop-06)"]}}]},"sop-05-firmware":{"id":"sop-05-firmware","type":"procedure","source_no":5,"title":"Nâng cấp Firmware OCPP & SECC","device":"Board OCPP, board SECC","version":"2026-07-09","reviewed_by":null,"needs_review":true,"img_verified":false,"source_file":"5__Hướng_dẫn_Update_Firmware.pdf","tags":["firmware","upfirm","ocpp","secc","usb","update"],"symptoms":["Firmware cũ cần nâng cấp","Sau khi Recovery màn hình"],"see_also":["ref-phan-loai-tru","sop-06-recovery"],"materials":[{"n":"USB hoặc thẻ nhớ DƯỚI 32GB","req":true},{"n":"Máy tính","req":true}],"steps":[{"id":"pre","title":"Điều kiện bắt buộc trước khi upfirm","safety":true,"warn":"Chỉ upfirm khi trụ KHÔNG còn tồn lỗi (đèn LED trụ màu xanh). Upfirm khi đang có lỗi có thể hỏng board.","actions":["Xác định loại trụ: công suất kW, loại module (ACE/Huawei), logo in hay LED","Xác nhận đèn LED trụ đang xanh, không có cảnh báo","Chuẩn bị USB/thẻ nhớ dung lượng dưới 32GB"],"confirm":"Trụ xanh, đã biết loại trụ","images":["img/sop-05-firmware/p01_1.jpg","img/sop-05-firmware/p01_2.jpg","img/sop-05-firmware/p01_3.jpg","img/sop-05-firmware/p01_4.jpg","img/sop-05-firmware/p01_5.jpg"]},{"id":"dl","title":"Tải firmware đúng loại trụ","actions":["Mở link Drive firmware","Chọn đúng folder theo loại trụ đã xác định","Tải file .rar về máy"],"links":[{"t":"Drive firmware (rút gọn)","u":"https://s.pro.vn/smAf"}],"confirm":"Đã tải đúng folder firmware","images":["img/sop-05-firmware/p02_1.jpg"],"warn":"Tải nhầm folder ⇒ nạp nhầm firmware cho loại trụ khác."},{"id":"copy","title":"Format USB và copy firmware","actions":["Cắm USB/đầu đọc thẻ vào máy tính","Xoá/format sạch firmware cũ còn tồn trong USB","Giải nén file đã tải","Chỉ copy 2 thư mục QtOcpp_file và secc_files vào USB","Eject USB an toàn"],"confirm":"USB chỉ chứa QtOcpp_file và secc_files","images":["img/sop-05-firmware/p03_1.jpg","img/sop-05-firmware/p03_2.jpg","img/sop-05-firmware/p03_3.jpg","img/sop-05-firmware/p04_1.jpg","img/sop-05-firmware/p04_2.jpg","img/sop-05-firmware/p04_3.jpg","img/sop-05-firmware/p04_4.jpg"]},{"id":"secc","title":"Nạp firmware board SECC","actions":["Mở cửa trụ, xác định board SECC (khác board HV)","Cắm USB vào board SECC","Màn hình trụ sẽ báo Mất kết nối SECC rồi chạy Tự kiểm tra hệ thống","Chờ tới khi màn hình trụ xanh trở lại","Rút USB, chờ trụ chạy lại Mất kết nối SECC + Tự kiểm tra hệ thống thêm 1 lần nữa"],"confirm":"Màn hình trụ xanh sau 2 chu kỳ tự kiểm tra","images":["img/sop-05-firmware/p05_1.jpg","img/sop-05-firmware/p05_2.jpg","img/sop-05-firmware/p06_1.jpg","img/sop-05-firmware/p06_2.jpg","img/sop-05-firmware/p06_3.jpg","img/sop-05-firmware/p06_4.jpg"],"fix":{"h":"Trụ không nhận USB?","li":["USB trên 32GB — đổi USB nhỏ hơn","USB chưa format sạch, còn firmware cũ","Copy nhầm cấu trúc thư mục — phải là QtOcpp_file và secc_files ở gốc USB"]}},{"id":"ocpp","title":"Nạp firmware board OCPP (board màn hình)","actions":["Tháo tấm bảo vệ, xác định board QT Screen","Cắm USB vào đúng vị trí cắm USB trên board","Chờ upfirm thành công — trụ sẽ TỰ RESET","Chỉ rút USB sau khi trụ reset xong"],"confirm":"Trụ reset xong, đã rút USB","images":["img/sop-05-firmware/p07_1.jpg","img/sop-05-firmware/p07_2.jpg"],"warn":"Rút USB trước khi trụ reset xong có thể hỏng firmware."},{"id":"check","title":"Kiểm tra lại version firmware","actions":["Mở cửa trước trụ (sẽ có tiếng cảnh báo mở cửa)","Ấn liên tiếp 3 lần vào LOGO VINFAST trên màn hình","Vào About → Version","Chụp ảnh version của OCPP, SECC và Screen, đính vào VOMS"],"confirm":"Đã chụp version mới","images":["img/sop-05-firmware/p08_1.jpg"],"errata":"PDF không nói rõ phải đóng cửa và xoá cảnh báo cửa sau khi xong."}]},"sop-06-recovery":{"id":"sop-06-recovery","type":"procedure","source_no":6,"title":"Recovery / phục hồi màn hình QT Screen","device":"Board QT Screen","version":"2026-07-09","reviewed_by":null,"needs_review":true,"img_verified":false,"source_file":"6__Hướng_dẫn_Recovery_màn_hình.pdf","tags":["recovery","qt screen","authorization key","phục hồi","treo logo"],"symptoms":["Màn hình treo logo / không vào được giao diện","Màn hình lỗi phần mềm"],"see_also":["ref-phan-loai-tru","sop-05-firmware"],"materials":[{"n":"Cáp USB 2 đầu đực (A-A)","req":true},{"n":"Máy tính Windows","req":true}],"steps":[{"id":"pre","title":"Xác định loại trụ","actions":["Xác định công suất kW, loại module, logo in hay LED"],"confirm":"Đã biết loại trụ","images":["img/sop-06-recovery/p01_1.jpg","img/sop-06-recovery/p01_2.jpg","img/sop-06-recovery/p01_3.jpg","img/sop-06-recovery/p01_4.jpg","img/sop-06-recovery/p01_5.jpg"]},{"id":"key","title":"Chụp lại mã Authorization Key TRƯỚC KHI recovery","warn":"Bắt buộc. Mất mã này thì bước cuối không kết nối được trụ lên nền tảng.","actions":["Mở cửa trước trụ","Ấn liên tiếp 3 lần vào LOGO VINFAST","Vào Settings → Basic","Chụp/lưu mã Authorization Key kèm SN trụ"],"confirm":"Đã lưu Authorization Key theo SN","images":["img/sop-06-recovery/p02_1.jpg","img/sop-06-recovery/p02_2.jpg","img/sop-06-recovery/p03_1.jpg"],"fix":{"h":"Màn hình lỗi, không xem được mã?","li":["Liên hệ vận hành VinFast xin lại Authorization Key theo SN trụ","Không tự đoán mã, không dùng mã của trụ khác"]}},{"id":"cable","title":"Nối cáp USB A-A giữa board QT Screen và máy tính","actions":["Mở cửa bộ sạc, tháo tấm bảo vệ","Cắm cáp USB 2 đầu đực giữa board QT Screen và máy tính"],"confirm":"Đã nối cáp","images":["img/sop-06-recovery/p04_1.jpg","img/sop-06-recovery/p04_2.jpg","img/sop-06-recovery/p04_3.jpg","img/sop-06-recovery/p04_4.jpg"]},{"id":"tool","title":"Tải và giải nén phần mềm Recovery","actions":["Mở link Drive, chọn đúng file zip theo loại trụ","Giải nén, được thư mục recovery"],"links":[{"t":"Recovery Board QT Screen (Drive)","u":"https://s.pro.vn/E0Em"}],"confirm":"Đã có thư mục recovery","images":["img/sop-06-recovery/p05_1.jpg","img/sop-06-recovery/p05_2.jpg"]},{"id":"run","title":"Chạy Recovery Assistant","actions":["Mở ứng dụng main/recovery","Nhập SN trụ vào ô s/n","Bấm nút Recovery","Chờ tới khi báo Success — màn hình trụ sẽ khởi động lại"],"confirm":"Phần mềm báo Success","images":["img/sop-06-recovery/p06_1.jpg","img/sop-06-recovery/p06_2.jpg","img/sop-06-recovery/p07_1.jpg","img/sop-06-recovery/p07_2.jpg"],"fix":{"h":"Không báo Success?","li":["Kiểm tra cáp USB A-A đã cắm chắc hai đầu","Chọn sai file zip cho loại trụ — tải lại đúng loại","Chạy phần mềm với quyền Administrator"]}},{"id":"restore","title":"Nạp lại Authorization Key","actions":["Mở cửa trước trụ, ấn 3 lần vào LOGO VINFAST","Vào Settings → Basic","Nhập lại Authorization Key đã lưu ở bước 2, bấm Apply"],"confirm":"Biểu tượng OCPP chuyển xanh","images":["img/sop-06-recovery/p08_1.jpg","img/sop-06-recovery/p08_2.jpg","img/sop-06-recovery/p09_1.jpg"],"fix":{"h":"OCPP vẫn đỏ?","li":["Kiểm tra Charge Point ID có đúng SN trụ không","Kiểm tra kết nối mạng của trụ","Sai Authorization Key — xin lại từ vận hành VinFast"]}},{"id":"fw","title":"Kiểm tra firmware sau recovery","actions":["Vào About → Version","Nếu firmware cũ, chạy tiếp SOP nâng cấp firmware"],"confirm":"Firmware đã đúng phiên bản","goto":"sop-05-firmware"}]},"sop-08-module":{"id":"sop-08-module","type":"procedure","source_no":8,"title":"Thay module nguồn (REC)","device":"Module ACE / Module Huawei","version":"2026-07-09","reviewed_by":null,"needs_review":true,"img_verified":false,"source_file":"8__Hướng_dẫn_thay_Module_nguồn.pdf","tags":["module","rec","powercheck","ace","huawei","e10","nguồn"],"symptoms":["Module báo lỗi E10","Đèn module đỏ hoặc không sáng","Trụ sạc yếu / không đạt công suất"],"vars":[{"id":"mod","label":"Trụ dùng module loại nào?","options":["ACE","Huawei"]}],"see_also":["ref-phan-loai-tru","sop-09-canh-bao-cua"],"materials":[{"n":"Module nguồn thay thế đúng loại","req":true},{"n":"Tua vít","req":true},{"n":"Điện thoại quay video","req":true}],"steps":[{"id":"door","title":"Mở cửa và loại bỏ cảnh báo cửa","actions":["Mở cửa trước và cửa module","Loại bỏ cảnh báo cửa (kéo cảm biến cửa ra, hoặc gạt lẫy cửa xuống bằng tua vít)","Nhớ gạt về như cũ khi đóng cửa"],"confirm":"Trụ hết cảnh báo mở cửa","images":["img/sop-08-module/p02_1.jpg","img/sop-08-module/p02_2.jpg","img/sop-08-module/p02_3.jpg","img/sop-08-module/p02_4.jpg","img/sop-08-module/p02_5.jpg"],"warn":"Còn cảnh báo cửa thì không chạy được PowerCheck.","goto_hint":"Chi tiết xử lý cảnh báo cửa: xem sop-09"},{"id":"pc1","title":"PowerCheck lần 1 — xác định module lỗi","actions":["Xác nhận trụ không còn lỗi nào (cảnh báo cửa, dừng khẩn cấp…)","Tắt RCBO, MCB, MCCB rồi bật lại","Để cửa module mở để quan sát","Quay video quá trình module tự chạy PowerCheck"],"confirm":"Đã xác định đúng module lỗi","images":["img/sop-08-module/p03_1.jpg","img/sop-08-module/p03_2.jpg","img/sop-08-module/p03_3.jpg","img/sop-08-module/p03_4.jpg","img/sop-08-module/p04_1.jpg","img/sop-08-module/p04_2.jpg","img/sop-08-module/p04_3.jpg","img/sop-08-module/p04_4.jpg","img/sop-08-module/p04_5.jpg"],"note":"Huawei: nhìn mã lỗi trên LED (ví dụ E10). ACE: đèn tín hiệu đỏ hoặc không sáng."},{"id":"off","title":"Tắt nguồn và tháo module lỗi","safety":true,"actions":["Tắt RCBO, MCB và MCCB","Chờ và kiểm tra hết điện áp","Tháo ốc vít bắt module, rút module hỏng ra","Chụp ảnh SN module cũ và SN module mới"],"confirm":"Đã tháo module, đã chụp 2 SN","images":["img/sop-08-module/p05_1.jpg","img/sop-08-module/p05_2.jpg"],"errata":"PDF không yêu cầu kiểm tra hết điện áp sau khi tắt aptomat."},{"id":"in","title":"Lắp module mới","actions":["Đẩy module mới vào khe","Bắt TOÀN BỘ ốc vít cho module"],"confirm":"Module mới đã bắt đủ ốc","images":["img/sop-08-module/p05_3.jpg","img/sop-08-module/p05_4.jpg","img/sop-08-module/p05_5.jpg"]},{"id":"addr_ace","title":"Gạt địa chỉ module ACE","when":{"mod":"ACE"},"actions":["Gạt địa chỉ theo đúng hướng dẫn in trên module","Vị trí 1 → địa chỉ 1, vị trí 2 → địa chỉ 2","Bật lại nguồn module"],"confirm":"Đã gạt địa chỉ đúng vị trí","images":["img/sop-08-module/p06_1.jpg"]},{"id":"addr_hw","title":"Cài địa chỉ module Huawei","when":{"mod":"Huawei"},"actions":["Bật nguồn lại trụ (xác nhận trụ không báo lỗi)","Nhấn ↑ hoặc ↓ để chuyển màn hình sang giao diện 'Adr'","Nhấn giữ ↑ hoặc ↓ khoảng 3 giây rồi thả — số sẽ nhấp nháy","Nhấn ↑/↓ để đổi giá trị khớp với số ghi bên cạnh ngăn module","Nhấn giữ ▼ khoảng 3 giây để lưu — số ngừng nhấp nháy là xong"],"confirm":"Adr và GrP khớp vị trí (001 cho vị trí 1, 002 cho vị trí 2)","images":["img/sop-08-module/p06_2.jpg","img/sop-08-module/p06_3.jpg","img/sop-08-module/p08_1.jpg","img/sop-08-module/p08_2.jpg","img/sop-08-module/p08_3.jpg","img/sop-08-module/p08_4.jpg"]},{"id":"pc2","title":"PowerCheck lần 2 — nghiệm thu module mới","actions":["Bật nguồn lại trụ","Quay video quá trình PowerCheck","Huawei: cả 2 module đạt 150V. ACE: quạt quay, cả 2 đèn báo xanh"],"confirm":"Cả 2 module chạy bình thường","images":["img/sop-08-module/p09_1.jpg"]},{"id":"close","title":"Reset trụ và đóng cửa","actions":["Gạt lẫy/cảm biến cửa về vị trí cũ","Đóng toàn bộ cửa","Reset trụ, xác nhận trụ xanh","Đính video PowerCheck và ảnh SN vào VOMS"],"confirm":"Trụ xanh, đã đóng đủ cửa","fix":{"h":"Trụ vẫn báo cảnh báo cửa?","li":["Chưa gạt cảm biến/lẫy cửa về vị trí cũ","Thanh chắn cảm biến bị lệch — xem sop-09 bước chỉnh thanh chắn"]}}]},"sop-09-canh-bao-cua":{"id":"sop-09-canh-bao-cua","type":"procedure","source_no":9,"title":"Xử lý cảnh báo cửa trụ sạc","device":"Trụ 80kW ChargeCore","version":"2026-07-09","reviewed_by":null,"needs_review":true,"img_verified":false,"source_file":"9__Xử_lý_sự_cố_cảnh_báo_cảnh_báo_cửa.pdf","tags":["cảnh báo cửa","cảm biến cửa","kêu","mã lỗi","fault detection"],"symptoms":["Trụ kêu liên tục","Cảnh báo cửa không hết dù đã đóng cửa"],"steps":[{"id":"see","title":"Xem mã lỗi của trụ","actions":["Mở cửa trước trụ (sẽ có tiếng cảnh báo mở cửa)","Ấn liên tiếp 3 lần vào LOGO VINFAST","Nhập mật khẩu quản trị","Firm mới: chọn O&M → Fault detection để xem mã lỗi"],"confirm":"Đã đọc được mã lỗi","images":["img/sop-09-canh-bao-cua/p04_1.jpg","img/sop-09-canh-bao-cua/p04_2.jpg","img/sop-09-canh-bao-cua/p05_1.jpg","img/sop-09-canh-bao-cua/p05_2.jpg"],"note":"Mật khẩu quản trị xem trong thẻ tra cứu “Mật khẩu & mã truy cập”."},{"id":"cycle","title":"Mở và đóng lần lượt từng cửa","actions":["Mở rồi đóng lại: cửa trước, 2 cửa bên","Bình thường: mở cửa thì kêu, đóng cửa thì hết cảnh báo"],"confirm":"Đã thử đủ 3 cửa","images":["img/sop-09-canh-bao-cua/p06_1.jpg"],"note":"Nếu đóng rồi mà vẫn kêu và vẫn tồn cảnh báo ⇒ lỗi cảm biến, sang bước sau."},{"id":"fix","title":"Chỉnh thanh chắn cảm biến cửa","actions":["Tháo ốc ở thanh cảm biến cửa","Tịnh tiến thanh chắn ra ngoài, chỉnh cho thanh chắn thẳng","Siết lại ốc"],"confirm":"Hết cảnh báo cửa","images":["img/sop-09-canh-bao-cua/p06_2.jpg","img/sop-09-canh-bao-cua/p06_3.jpg","img/sop-09-canh-bao-cua/p06_4.jpg"],"fix":{"h":"Vẫn còn cảnh báo?","li":["Chỉnh lại độ nhô của thanh chắn, thử từng nấc nhỏ","Cảm biến hỏng — thay cảm biến cửa","Tạo ticket CCTS kèm ảnh vị trí cảm biến"]}},{"id":"done","title":"Nghiệm thu","actions":["Đóng toàn bộ cửa","Xác nhận trụ hết cảnh báo, đèn xanh","Đính ảnh vào VOMS"],"confirm":"Trụ xanh, hết cảnh báo"}]},"sop-11a-offline-ac22":{"id":"sop-11a-offline-ac22","type":"procedure","source_no":11,"title":"Cấu hình OFFLINE — trụ AC 22kW","device":"ChargeCore AC 22kW","version":"2026-07-09","reviewed_by":null,"needs_review":true,"img_verified":false,"source_file":"11__HD_cấu_hình_bộ_sạc_chế_độ_OFFLINE_trụ_AC_với_DC.pdf (Phần 1)","tags":["offline","22kw","ac","nhượng quyền","home charger","upper computer","lan"],"symptoms":["Trụ nhượng quyền cá nhân cần chạy offline"],"see_also":["sop-02-share-lan"],"materials":[{"n":"USB dưới 32GB","req":false},{"n":"Cáp LAN","req":true},{"n":"Máy tính có phần mềm Upper Computer","req":true}],"steps":[{"id":"fw_usb","title":"Nạp firmware qua USB (cách 1)","actions":["Copy file firmware.bin vào USB","Mở trụ, cắm USB vào vị trí upfirm trên board mạch","Trụ khởi động lại: đèn LED tắt → sáng trắng → chuyển đỏ"],"confirm":"Đèn LED đã chuyển đỏ","images":["img/sop-11-offline/p02_1.jpg","img/sop-11-offline/p02_2.jpg","img/sop-11-offline/p02_3.jpg","img/sop-11-offline/p02_4.jpg","img/sop-11-offline/p02_5.jpg"],"note":"Nếu dùng cách 2 (qua LAN), bỏ qua bước này."},{"id":"lan","title":"Cài đặt kết nối LAN với máy tính","actions":["Để card mạng LAN của máy tính ở chế độ DHCP","Nối cáp Ethernet từ máy tính tới cổng Ethernet của bộ sạc","Mở main.exe trong thư mục phần mềm trụ 22kW","Chờ 3–5 phút, IP 192.168.150.200 sẽ tự điền","Rút và cắm lại dây LAN; khi cổng LAN báo identifying… thì bấm Start","Chờ 1–2 phút, ChargePoint ID tự điền là kết nối thành công"],"confirm":"ChargePoint ID đã tự điền","images":["img/sop-11-offline/p04_1.jpg","img/sop-11-offline/p04_2.jpg","img/sop-11-offline/p04_3.jpg","img/sop-11-offline/p04_4.jpg","img/sop-11-offline/p04_5.jpg","img/sop-11-offline/p05_1.jpg"]},{"id":"fw_lan","title":"Nạp firmware qua LAN (cách 2)","actions":["Vào mục upload để upfirmware","Kéo file firmware.bin của trụ 22kW vào ô trống","Chọn mục OCPP và ấn OK","Chạy tới 75% thì trụ tự khởi động lại (LED đỏ tắt → trắng → đỏ)"],"confirm":"Upfirm thành công","images":["img/sop-11-offline/p03_1.jpg","img/sop-11-offline/p03_2.jpg","img/sop-11-offline/p03_3.jpg","img/sop-11-offline/p03_4.jpg"],"errata":"PDF viết “OCCP”, đúng là “OCPP”."},{"id":"cfg","title":"Bật chế độ Home Charger (offline)","actions":["Vào mục Configuration","Bấm Get để đọc trạng thái hiện tại của Home Charger Plug To Charge","Gạt sang True để bật, rồi bấm Change","Chờ khoảng 20 giây"],"confirm":"Giá trị đã đổi sang True","images":["img/sop-11-offline/p06_1.jpg","img/sop-11-offline/p06_2.jpg"]},{"id":"done","title":"Nghiệm thu","actions":["Tắt phần mềm, rút cáp nối","Reset trụ","Cắm dây LAN VinFast, chờ 3–5 phút trụ lên CPO, đèn LED xanh lá","Sạc thử"],"confirm":"Đèn xanh, sạc thử thành công"}]},"sop-11b-offline-dc":{"id":"sop-11b-offline-dc","type":"procedure","source_no":11,"title":"Cấu hình OFFLINE — trụ DC CoreMini","device":"ChargeCore DC CoreMini","version":"2026-07-09","reviewed_by":null,"needs_review":true,"img_verified":false,"source_file":"11__HD_cấu_hình_bộ_sạc_chế_độ_OFFLINE_trụ_AC_với_DC.pdf (Phần 2)","tags":["offline","coremini","dc","ocpp","firmware offline"],"symptoms":["Trụ DC CoreMini cần chạy offline"],"see_also":["sop-05-firmware"],"materials":[{"n":"USB hoặc thẻ nhớ DƯỚI 32GB","req":true}],"steps":[{"id":"dl","title":"Tải firmware bản Offline","actions":["Mở link Drive offline mode","Chọn đúng loại trụ, tải firmware chế độ Offline","Giải nén, copy thư mục QtOcpp_file vào USB"],"links":[{"t":"offline mode (Drive)","u":"https://drive.google.com/drive/folders/1D-spQVPTtTe7j4SSMidV3yRvLt-C8Htj"}],"confirm":"USB đã có QtOcpp_file"},{"id":"flash","title":"Nạp firmware cho board OCPP","actions":["Xác nhận trụ không còn tồn lỗi (đèn LED xanh)","Tháo tấm bảo vệ, cắm USB vào vị trí cắm USB trên board QT Screen","Chờ upfirm xong, trụ tự reset","Rút USB sau khi trụ reset xong"],"confirm":"Trụ đã reset xong","images":["img/sop-11-offline/p07_1.jpg"],"warn":"Chỉ upfirm khi đèn LED trụ màu xanh."},{"id":"verify_fw","title":"Xác nhận firmware có chữ OFFLINE","actions":["Ấn 3 lần vào LOGO VINFAST","Vào About → Version","Kiểm tra dòng OCPP Firmware version có hậu tố -Offline","Chụp ảnh lại"],"confirm":"Version OCPP có chữ Offline","images":["img/sop-11-offline/p08_1.jpg","img/sop-11-offline/p08_2.jpg"]},{"id":"basic","title":"Đặt cấu hình trong Settings → Basic","actions":["BẬT: Start Charging Immediately After Plug Enabled","BẬT: Authorization Mode","TẮT: Stop Tx When Offline Timeout","TẮT: Max Offline Charge Count"],"confirm":"Đã đặt đúng 4 mục","images":["img/sop-11-offline/p09_1.jpg","img/sop-11-offline/p09_2.jpg"],"errata":"PDF trình bày lộn: dòng “Tắt offline các chế độ sau” bị lặp 2 lần, mục 1–2 thực ra là BẬT."},{"id":"done","title":"Nghiệm thu","actions":["Đóng cửa trụ","Xác nhận trụ xanh","Sạc thử"],"confirm":"Trụ xanh, sạc được"}]},"sop-02-share-lan":{"id":"sop-02-share-lan","type":"procedure","source_no":2,"title":"Chia mạng LAN từ máy tính sang trụ","device":"Windows 10/11","version":"2026-07-09","reviewed_by":null,"needs_review":true,"img_verified":false,"source_file":"2_Share_mang_LAN_bằng_máy_tính.docx","source_warning":"File gốc KHÔNG CÓ CHỮ, chỉ có 7 ảnh chụp màn hình. Toàn bộ lời hướng dẫn dưới đây do Claude suy ra từ ảnh và CHƯA ĐƯỢC KIỂM CHỨNG.","tags":["lan","ethernet","chia mạng","internet sharing","dhcp","wifi"],"symptoms":["Trụ không có mạng","Cần cấp Internet tạm cho trụ từ laptop"],"steps":[{"id":"cable","title":"Nối cáp LAN từ máy tính tới trụ","actions":["Cắm cáp LAN vào cổng Ethernet của máy tính và cổng Ethernet của trụ"],"confirm":"Đã nối cáp"},{"id":"ncpa","title":"Mở Network Connections","actions":["Nhấn Win + R, gõ ncpa.cpl, Enter","Xác định adapter đang có Internet (Wi-Fi) và adapter nối tới trụ (Ethernet)"],"confirm":"Thấy cả 2 adapter","images":["img/sop-02-share-lan/lan_1.jpg"]},{"id":"share","title":"Bật Internet Sharing trên adapter Wi-Fi","actions":["Chuột phải vào Wi-Fi → Properties → tab Sharing","Tích ô 'Allow other network users to connect through this computer's Internet connection'","Ở 'Home networking connection', chọn adapter Ethernet đang nối tới trụ","Bấm OK"],"confirm":"Adapter Ethernet hiện chữ 'Shared'","images":["img/sop-02-share-lan/lan_2.jpg","img/sop-02-share-lan/lan_3.jpg"]},{"id":"dhcp","title":"Đặt adapter Ethernet về DHCP","actions":["Chuột phải Ethernet → Properties","Chọn Internet Protocol Version 4 (TCP/IPv4) → Properties","Chọn 'Obtain an IP address automatically'","Bấm OK"],"confirm":"IPv4 ở chế độ tự động","images":["img/sop-02-share-lan/lan_4.jpg","img/sop-02-share-lan/lan_5.jpg","img/sop-02-share-lan/lan_6.jpg","img/sop-02-share-lan/lan_7.jpg"]},{"id":"check","title":"Kiểm tra trụ có mạng","actions":["Chờ 1–2 phút","Kiểm tra trụ nhận IP / lên CPO"],"confirm":"Trụ có mạng","fix":{"h":"Trụ không có mạng?","li":["Windows Firewall chặn chia sẻ — thử tắt tạm","Chọn nhầm adapter ở mục Home networking connection","Cáp LAN hỏng — đổi cáp"]}}]},"ref-mat-khau":{"id":"ref-mat-khau","type":"card","source_no":null,"title":"Mật khẩu & mã truy cập","device":"Nhiều thiết bị","version":"2026-07-09","reviewed_by":null,"needs_review":true,"sensitive":true,"tags":["mật khẩu","password","qwert68","1000","authorization key"],"symptoms":["Quên mật khẩu vào trụ"],"blocks":[{"h":"Màn hình trụ (giao diện quản trị)","rows":[["Vào giao diện","Ấn liên tiếp 3 lần vào LOGO VINFAST"],["Mật khẩu","qwert68"],["Xem mã lỗi","O&M → Fault detection"],["Xem version","About → Version"]]},{"h":"DC Meter Eastron DCM230","rows":[["Vào cài đặt","Giữ nút 2 (nút phải) 3 giây"],["Mật khẩu","1000"],["Địa chỉ súng A / B","L00000001 / L00000002"],["Tỷ lệ shunt (shunt 300A)","1:300"]]},{"h":"Authorization Key","rows":[["Xem ở đâu","Settings → Basic"],["Mất mã thì sao","Liên hệ vận hành VinFast, cấp theo SN trụ"]]}],"warn":"Thẻ này chứa mật khẩu vận hành. Không chia sẻ ra ngoài đội KTV. Cân nhắc bỏ khỏi bản phát hành nếu file được gửi qua Zalo."},"ref-phan-loai-tru":{"id":"ref-phan-loai-tru","type":"table","source_no":null,"title":"Phân loại trụ ChargeCore","device":"Trụ DC","version":"2026-07-09","reviewed_by":null,"needs_review":true,"tags":["phân loại","logo","module","ace","huawei","gạt địa chỉ"],"symptoms":["Không biết trụ thuộc loại nào","Cần chọn đúng firmware"],"intro":"Xác định loại trụ theo 3 yếu tố: công suất (kW), loại module, logo in hay LED. Chọn sai loại ⇒ tải nhầm firmware.","cols":["Loại","Logo","Module","Cách cấu hình địa chỉ"],"rows":[["1","Logo in","ACE","Gạt địa chỉ trên module"],["2.1","Logo đèn LED","ACE","Gạt địa chỉ trên module"],["2.2","Logo đèn LED","Huawei","Cấu hình bằng màn hình module (Adr / GrP)"]],"images":["img/sop-05-firmware/p01_1.jpg","img/sop-05-firmware/p01_2.jpg","img/sop-05-firmware/p01_3.jpg","img/sop-05-firmware/p01_4.jpg","img/sop-05-firmware/p01_5.jpg"],"used_by":["sop-05-firmware","sop-06-recovery","sop-08-module"]}}};
+const $ = s => document.querySelector(s);
+const app = $('#app'), rail = $('#rail');
+const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const KEY = 'ktv-sop-v1';
+
+let cur=null, i=0, vars={}, trail=[], notes={};
+
+/* ---------- lưu / khôi phục ---------- */
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(
+  cur ? {id:cur.id,i,vars,trail,notes} : {})); }catch(e){} };
+const load = () => { try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } };
+
+/* ---------- trang chủ ---------- */
+const SYMS = [...new Set(DB.sops.flatMap(s=>s.symptoms||[]))];
+
+function home(){
+  cur=null; rail.hidden=true; $('#h1').textContent='Sổ tay KTV';
+  $('#crumb').textContent='ChargeCore · Sổ tay hiện trường';
+  const r = load();
+  const resume = r.id && DB.sops.find(s=>s.id===r.id)
+    ? `<div class="card" style="padding:14px 16px">
+         <div class="sect" style="margin:0 0 8px">Đang làm dở</div>
+         <button class="act go" onclick="open_('${r.id}',true)">Tiếp tục: ${esc(DB.sops.find(s=>s.id===r.id).title)}</button>
+         <button class="lnk" style="width:100%" onclick="localStorage.removeItem('${KEY}');home()">Bỏ, bắt đầu lại</button>
+       </div>` : '';
+
+  app.innerHTML = `
+    ${resume}
+    <input id="q" type="search" placeholder="Tìm: meter, silicon, E10, offline…" autocomplete="off">
+    <div class="sect">Triệu chứng</div>
+    <div class="chips" id="syms">${SYMS.map((s,k)=>
+      `<button class="chip" data-s="${k}" aria-pressed="false">${esc(s)}</button>`).join('')}</div>
+    <div class="sect">Tài liệu (<span id="cnt"></span>)</div>
+    <div class="card" id="list"></div>
+    <div class="sect">Dùng offline</div>
+    <div class="card dl">
+      <b id="dlstate">Đang kiểm tra…</b>
+      <div class="bar"><i id="dlbar"></i></div>
+      <small id="dlnote"></small>
+      <button class="act go" id="dlgo" style="margin-top:10px" hidden>Tải toàn bộ ảnh về máy</button>
+    </div>`;
+
+  const list = $('#list'), q = $('#q');
+  let sym = null;
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const hits = DB.sops.filter(s=>{
+      if(sym!==null && !(s.symptoms||[]).includes(SYMS[sym])) return false;
+      if(!t) return true;
+      return (s.title+' '+s.device+' '+(s.tags||[]).join(' ')+' '+(s.symptoms||[]).join(' '))
+        .toLowerCase().includes(t);
+    });
+    $('#cnt').textContent = hits.length;
+    list.innerHTML = hits.length ? hits.map(s=>`
+      <button class="row" onclick="open_('${s.id}')">
+        <span class="badge b-${s.type==='procedure'?'proc':s.type}">${
+          s.type==='procedure'?'Quy trình':s.type==='card'?'Tra cứu':'Bảng'}</span>
+        <span class="t"><b>${esc(s.title)}</b><small>${esc(s.device)}${
+          s.source_no?' · SOP '+s.source_no:''}</small></span>
+        ${s.needs_review?'<span class="flag">chưa duyệt</span>':''}
+      </button>`).join('') : '<div class="empty">Không tìm thấy tài liệu nào.</div>';
+  };
+  q.oninput = draw;
+  $('#syms').onclick = e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    const k = +b.dataset.s; sym = (sym===k) ? null : k;
+    [...$('#syms').children].forEach(c=>c.setAttribute('aria-pressed', +c.dataset.s===sym));
+    draw();
+  };
+  draw();
+  offlinePanel();
+}
+
+/* ---------- offline: đếm ảnh đã cache, tải trước hàng loạt ---------- */
+const IMG_CACHE = 'ktv-img-v1';
+
+function allImages(){
+  const out = new Set();
+  Object.values(DB.data).forEach(s => {
+    (s.images||[]).forEach(u => out.add(u));
+    (s.steps||[]).forEach(st => (st.images||[]).forEach(u => out.add(u)));
+  });
+  return [...out];
+}
+
+async function offlinePanel(){
+  const st=$('#dlstate'), bar=$('#dlbar'), note=$('#dlnote'), go=$('#dlgo');
+  if(!st) return;
+  if(!('caches' in window)){
+    st.textContent = 'Trình duyệt không hỗ trợ offline';
+    note.textContent = 'Mở bằng Chrome hoặc Safari.'; return;
+  }
+  const imgs = allImages();
+  const c = await caches.open(IMG_CACHE);
+  const have = (await Promise.all(imgs.map(u => c.match(u)))).filter(Boolean).length;
+  const pct = imgs.length ? Math.round(have/imgs.length*100) : 100;
+
+  bar.style.width = pct + '%';
+  st.textContent = have === imgs.length ? 'Đã sẵn sàng dùng offline'
+                                        : `Đã tải ${have} / ${imgs.length} ảnh`;
+  note.textContent = have === imgs.length
+    ? 'Toàn bộ chữ và ảnh đã nằm trên máy.'
+    : 'Chữ của cả sổ tay đã có sẵn offline. Nên tải ảnh khi đang ở nơi có wifi.';
+  go.hidden = have === imgs.length;
+
+  go.onclick = async () => {
+    go.disabled = true;
+    let done = 0, fail = 0;
+    for(const u of imgs){
+      try{ if(!(await c.match(u))) await c.add(u); }catch(e){ fail++; }
+      done++;
+      bar.style.width = Math.round(done/imgs.length*100) + '%';
+      st.textContent = `Đang tải ${done} / ${imgs.length}…`;
+    }
+    st.textContent = fail ? `Xong, ${fail} ảnh lỗi` : 'Đã sẵn sàng dùng offline';
+    note.textContent = fail ? 'Kết nối lại rồi bấm tải tiếp.' : 'Toàn bộ chữ và ảnh đã nằm trên máy.';
+    go.hidden = !fail; go.disabled = false;
+  };
+}
+
+/* ---------- trạng thái mạng + đăng ký service worker ---------- */
+const netFlag = () => $('#off').classList.toggle('on', !navigator.onLine);
+addEventListener('online', netFlag); addEventListener('offline', netFlag); netFlag();
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+/* ---------- mở 1 SOP ---------- */
+function open_(id, resume){
+  cur = DB.data[id];
+  const r = load();
+  if(resume && r.id===id){ i=r.i; vars=r.vars||{}; trail=r.trail||[]; notes=r.notes||{}; }
+  else { i=0; vars={}; trail=[]; notes={}; }
+  $('#h1').textContent = cur.title;
+  $('#crumb').innerHTML = `<span style="cursor:pointer;text-decoration:underline" onclick="home()">← Sổ tay</span>`;
+  cur.type==='procedure' ? proc() : cur.type==='card' ? cardView() : tableView();
+}
+
+/* ---------- helpers ---------- */
+const gal = imgs => !imgs||!imgs.length ? '' :
+  `<div class="gal ${imgs.length===2?'n2':imgs.length>=3?'n3':''}">${
+    imgs.map(u=>`<img loading="lazy" src="${u}" alt="" onclick="zoom(this.src)">`).join('')}</div>`;
+const zoom = src => { $('#lbimg').src=src; $('#lb').classList.add('on'); };
+
+const lcd = raw => {
+  const txt = raw.replace(/\{(\w+):([^}]+)\}/g, (_,v,map)=>{
+    const m = Object.fromEntries(map.split(',').map(p=>p.split('=')));
+    return m[vars[v]] ?? '?';
+  });
+  return `<div class="lcd"><div class="lcd-cap">Màn hình phải hiện</div><div class="seg">${txt}</div></div>`;
+};
+
+/* ---------- quy trình ---------- */
+const steps = () => (cur.steps||[]).filter(s=>
+  !s.when || Object.entries(s.when).every(([k,v])=>vars[k]===v));
+
+function needVars(){ return (cur.vars||[]).filter(v=>!vars[v.id]); }
+const needPrep = () => !!((cur.vars||[]).length || cur.materials || cur.source_warning || cur.needs_review);
+
+function proc(){
+  if(i===0 && !needPrep()) i = 1;      // không có màn hình chuẩn bị -> vào thẳng bước 1
+  const S = steps();
+  // trang mở đầu: biến + vật tư + cảnh báo nguồn
+  if(i===0){
+    rail.hidden = true;
+    app.innerHTML = `<div class="card"><div class="head">
+      <div class="stepno">CHUẨN BỊ</div><h2>Trước khi bắt đầu</h2></div>
+      <div class="body">
+        ${cur.source_warning?`<div class="note stop"><strong>Tài liệu chưa kiểm chứng</strong>${esc(cur.source_warning)}</div>`:''}
+        ${cur.needs_review?`<div class="note warn"><strong>Bản nháp</strong>Nội dung sinh tự động từ tài liệu gốc, chưa có kỹ sư duyệt. Đối chiếu với thiết bị thật.</div>`:''}
+        ${(cur.vars||[]).map(v=>`
+          <p><b>${esc(v.label)}</b></p>
+          <div class="pick" data-v="${v.id}">${v.options.map(o=>
+            `<button data-o="${o}" aria-pressed="${vars[v.id]===o}">${esc(o)}</button>`).join('')}</div>`).join('')}
+        ${cur.materials?`<p><b>Vật tư cần chuẩn bị</b></p><div class="mats">${
+          cur.materials.map((m,k)=>`<label><input type="checkbox" data-m="${k}"${m.req?'':' checked'}>
+            <span>${esc(m.n)} ${m.req?'<span class="req">bắt buộc</span>':''}</span></label>`).join('')}</div>`:''}
+      </div>
+      <div class="acts"><button class="act go" id="go">Bắt đầu</button></div></div>`;
+
+    app.querySelectorAll('.pick').forEach(p=>p.onclick=e=>{
+      const b=e.target.closest('button'); if(!b) return;
+      vars[p.dataset.v]=b.dataset.o; save(); proc();
+    });
+    const chk = () => $('#go').disabled = needVars().length ||
+      [...app.querySelectorAll('.mats input')].some(c=>!c.checked);
+    app.querySelectorAll('.mats input').forEach(c=>c.onchange=chk); chk();
+    $('#go').onclick = () => { i=1; save(); proc(); };
+    return;
+  }
+
+  const n = Math.max(i-1,0), s = S[n];
+  if(!s) return finish();
+
+  rail.hidden = false;
+  rail.innerHTML = S.map((_,k)=>`<div class="tick ${k<n?'done':k===n?'now':''}"></div>`).join('');
+
+  app.innerHTML = `<div class="card">
+    <div class="head"><div class="stepno">BƯỚC ${n+1} / ${S.length}</div><h2>${esc(s.title)}</h2></div>
+    <div class="body">
+      ${s.safety?`<div class="note stop"><strong>An toàn điện</strong>Không thao tác khi còn điện.</div>`:''}
+      ${s.warn?`<div class="note warn"><strong>Chú ý</strong>${esc(s.warn)}</div>`:''}
+      ${s.note?`<p class="lede">${esc(s.note)}</p>`:''}
+      ${s.actions?`<ol class="sub">${s.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>`:''}
+      ${s.lcd?lcd(s.lcd):''}
+      ${gal(s.images)}
+      ${(s.links||[]).map(l=>`<div class="note"><a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a></div>`).join('')}
+      ${s.errata?`<div class="note errata"><strong>Sai sót trong tài liệu gốc</strong>${esc(s.errata)}</div>`:''}
+      ${s.goto?`<div class="note"><strong>Bước tiếp theo ở SOP khác</strong>
+        <button class="lnk" style="padding:4px 0" onclick="open_('${s.goto}')">Mở ${esc(DB.data[s.goto].title)}</button></div>`:''}
+      <textarea rows="2" id="nt" placeholder="Ghi chú của bạn cho bước này…">${esc(notes[s.id]||'')}</textarea>
+    </div>
+    <div class="acts">
+      <button class="act go" id="go">${esc(s.confirm||'Đã xong')}</button>
+      <button class="act no" id="no">Không đúng / Gặp lỗi</button>
+      ${i>1?'<button class="lnk" id="back">← Quay lại bước trước</button>':''}
+    </div>
+    ${s.fix?`<div class="fix" id="fix"><div class="fix-in"><h3>${esc(s.fix.h)}</h3>
+      <ul>${s.fix.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:''}
+  </div>`;
+
+  $('#nt').oninput = e => { notes[s.id]=e.target.value; save(); };
+  $('#go').onclick = () => {
+    trail[n] = `${new Date().toLocaleTimeString('vi-VN')}  ${s.title} — OK${notes[s.id]?'  // '+notes[s.id]:''}`;
+    i++; save(); proc(); window.scrollTo(0,0);
+  };
+  $('#no').onclick = () => {
+    const f=$('#fix');
+    f ? f.classList.toggle('on')
+      : alert('Tài liệu gốc không có hướng xử lý cho bước này. Chụp ảnh và báo CSE khu vực.');
+  };
+  if($('#back')) $('#back').onclick = () => { i--; save(); proc(); };
+  window.scrollTo(0,0);
+}
+
+function finish(){
+  rail.innerHTML = steps().map(()=>'<div class="tick done"></div>').join('');
+  const log = [`${cur.title}  (${cur.id})`,
+    `Ngày: ${new Date().toLocaleString('vi-VN')}`,
+    ...(cur.vars||[]).map(v=>`${v.label} ${vars[v.id]}`), '',
+    ...trail.filter(Boolean)].join('\n');
+  app.innerHTML = `<div class="card"><div class="body" style="text-align:center;padding:26px 18px">
+    <div class="mark">✓</div><h2>Hoàn tất ${steps().length}/${steps().length} bước</h2>
+    <p class="lede">Dán biên bản dưới đây vào ghi chú của case trên VOMS.</p>
+    <pre class="log" id="log">${esc(log)}</pre>
+    <button class="act go" id="cp">Sao chép biên bản</button>
+    <button class="lnk" onclick="localStorage.removeItem('${KEY}');home()">Về sổ tay</button>
+  </div></div>`;
+  $('#cp').onclick = async () => {
+    try{ await navigator.clipboard.writeText(log); $('#cp').textContent='Đã sao chép'; }
+    catch{ const r=document.createRange(); r.selectNode($('#log'));
+      getSelection().removeAllRanges(); getSelection().addRange(r);
+      $('#cp').textContent='Đã bôi đen — nhấn giữ để copy'; }
+  };
+  localStorage.removeItem(KEY);
+}
+
+/* ---------- thẻ tra cứu ---------- */
+function cardView(){
+  rail.hidden=true;
+  app.innerHTML = `<div class="card"><div class="body">
+    ${cur.needs_review?'<div class="note warn"><strong>Bản nháp</strong>Chưa có kỹ sư duyệt.</div>':''}
+    ${cur.warn?`<div class="note stop"><strong>Bảo mật</strong>${esc(cur.warn)}</div>`:''}
+    ${(cur.blocks||[]).map(b=>`<div class="blk"><h3>${esc(b.h)}</h3><table><tbody>${
+      b.rows.map(r=>`<tr><td style="color:var(--ink2);width:45%">${esc(r[0])}</td>
+        <td><b>${esc(r[1])}</b></td></tr>`).join('')}</tbody></table></div>`).join('')}
+  </div><div class="acts"><button class="act go" onclick="home()">Về sổ tay</button></div></div>`;
+}
+
+/* ---------- bảng ---------- */
+function tableView(){
+  rail.hidden=true;
+  app.innerHTML = `<div class="card"><div class="body">
+    ${cur.intro?`<p class="lede">${esc(cur.intro)}</p>`:''}
+    <table><thead><tr>${cur.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+    <tbody>${cur.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    ${gal(cur.images)}
+    ${cur.used_by?`<div class="note"><strong>Dùng trong</strong>${cur.used_by.map(u=>
+      `<button class="lnk" style="padding:2px 0;display:block" onclick="open_('${u}')">${esc(DB.data[u].title)}</button>`).join('')}</div>`:''}
+  </div><div class="acts"><button class="act go" onclick="home()">Về sổ tay</button></div></div>`;
+}
+
+home();
+</script>
+</body>
+</html>

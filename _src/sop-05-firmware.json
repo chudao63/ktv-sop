@@ -1,0 +1,159 @@
+{
+ "id": "sop-05-firmware",
+ "type": "procedure",
+ "source_no": 5,
+ "title": "Nâng cấp Firmware OCPP & SECC",
+ "device": "Board OCPP, board SECC",
+ "version": "2026-07-09",
+ "reviewed_by": null,
+ "needs_review": true,
+ "img_verified": false,
+ "source_file": "5__Hướng_dẫn_Update_Firmware.pdf",
+ "tags": [
+  "firmware",
+  "upfirm",
+  "ocpp",
+  "secc",
+  "usb",
+  "update"
+ ],
+ "symptoms": [
+  "Firmware cũ cần nâng cấp",
+  "Sau khi Recovery màn hình"
+ ],
+ "see_also": [
+  "ref-phan-loai-tru",
+  "sop-06-recovery"
+ ],
+ "materials": [
+  {
+   "n": "USB hoặc thẻ nhớ DƯỚI 32GB",
+   "req": true
+  },
+  {
+   "n": "Máy tính",
+   "req": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "pre",
+   "title": "Điều kiện bắt buộc trước khi upfirm",
+   "safety": true,
+   "warn": "Chỉ upfirm khi trụ KHÔNG còn tồn lỗi (đèn LED trụ màu xanh). Upfirm khi đang có lỗi có thể hỏng board.",
+   "actions": [
+    "Xác định loại trụ: công suất kW, loại module (ACE/Huawei), logo in hay LED",
+    "Xác nhận đèn LED trụ đang xanh, không có cảnh báo",
+    "Chuẩn bị USB/thẻ nhớ dung lượng dưới 32GB"
+   ],
+   "confirm": "Trụ xanh, đã biết loại trụ",
+   "images": [
+    "img/sop-05-firmware/p01_1.jpg",
+    "img/sop-05-firmware/p01_2.jpg",
+    "img/sop-05-firmware/p01_3.jpg",
+    "img/sop-05-firmware/p01_4.jpg",
+    "img/sop-05-firmware/p01_5.jpg"
+   ]
+  },
+  {
+   "id": "dl",
+   "title": "Tải firmware đúng loại trụ",
+   "actions": [
+    "Mở link Drive firmware",
+    "Chọn đúng folder theo loại trụ đã xác định",
+    "Tải file .rar về máy"
+   ],
+   "links": [
+    {
+     "t": "Drive firmware (rút gọn)",
+     "u": "https://s.pro.vn/smAf"
+    }
+   ],
+   "confirm": "Đã tải đúng folder firmware",
+   "images": [
+    "img/sop-05-firmware/p02_1.jpg"
+   ],
+   "warn": "Tải nhầm folder ⇒ nạp nhầm firmware cho loại trụ khác."
+  },
+  {
+   "id": "copy",
+   "title": "Format USB và copy firmware",
+   "actions": [
+    "Cắm USB/đầu đọc thẻ vào máy tính",
+    "Xoá/format sạch firmware cũ còn tồn trong USB",
+    "Giải nén file đã tải",
+    "Chỉ copy 2 thư mục QtOcpp_file và secc_files vào USB",
+    "Eject USB an toàn"
+   ],
+   "confirm": "USB chỉ chứa QtOcpp_file và secc_files",
+   "images": [
+    "img/sop-05-firmware/p03_1.jpg",
+    "img/sop-05-firmware/p03_2.jpg",
+    "img/sop-05-firmware/p03_3.jpg",
+    "img/sop-05-firmware/p04_1.jpg",
+    "img/sop-05-firmware/p04_2.jpg",
+    "img/sop-05-firmware/p04_3.jpg",
+    "img/sop-05-firmware/p04_4.jpg"
+   ]
+  },
+  {
+   "id": "secc",
+   "title": "Nạp firmware board SECC",
+   "actions": [
+    "Mở cửa trụ, xác định board SECC (khác board HV)",
+    "Cắm USB vào board SECC",
+    "Màn hình trụ sẽ báo Mất kết nối SECC rồi chạy Tự kiểm tra hệ thống",
+    "Chờ tới khi màn hình trụ xanh trở lại",
+    "Rút USB, chờ trụ chạy lại Mất kết nối SECC + Tự kiểm tra hệ thống thêm 1 lần nữa"
+   ],
+   "confirm": "Màn hình trụ xanh sau 2 chu kỳ tự kiểm tra",
+   "images": [
+    "img/sop-05-firmware/p05_1.jpg",
+    "img/sop-05-firmware/p05_2.jpg",
+    "img/sop-05-firmware/p06_1.jpg",
+    "img/sop-05-firmware/p06_2.jpg",
+    "img/sop-05-firmware/p06_3.jpg",
+    "img/sop-05-firmware/p06_4.jpg"
+   ],
+   "fix": {
+    "h": "Trụ không nhận USB?",
+    "li": [
+     "USB trên 32GB — đổi USB nhỏ hơn",
+     "USB chưa format sạch, còn firmware cũ",
+     "Copy nhầm cấu trúc thư mục — phải là QtOcpp_file và secc_files ở gốc USB"
+    ]
+   }
+  },
+  {
+   "id": "ocpp",
+   "title": "Nạp firmware board OCPP (board màn hình)",
+   "actions": [
+    "Tháo tấm bảo vệ, xác định board QT Screen",
+    "Cắm USB vào đúng vị trí cắm USB trên board",
+    "Chờ upfirm thành công — trụ sẽ TỰ RESET",
+    "Chỉ rút USB sau khi trụ reset xong"
+   ],
+   "confirm": "Trụ reset xong, đã rút USB",
+   "images": [
+    "img/sop-05-firmware/p07_1.jpg",
+    "img/sop-05-firmware/p07_2.jpg"
+   ],
+   "warn": "Rút USB trước khi trụ reset xong có thể hỏng firmware."
+  },
+  {
+   "id": "check",
+   "title": "Kiểm tra lại version firmware",
+   "actions": [
+    "Mở cửa trước trụ (sẽ có tiếng cảnh báo mở cửa)",
+    "Ấn liên tiếp 3 lần vào LOGO VINFAST trên màn hình",
+    "Vào About → Version",
+    "Chụp ảnh version của OCPP, SECC và Screen, đính vào VOMS"
+   ],
+   "confirm": "Đã chụp version mới",
+   "images": [
+    "img/sop-05-firmware/p08_1.jpg"
+   ],
+   "errata": "PDF không nói rõ phải đóng cửa và xoá cảnh báo cửa sau khi xong."
+  }
+ ]
+}

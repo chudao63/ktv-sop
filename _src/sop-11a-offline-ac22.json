@@ -1,0 +1,126 @@
+{
+ "id": "sop-11a-offline-ac22",
+ "type": "procedure",
+ "source_no": 11,
+ "title": "Cấu hình OFFLINE — trụ AC 22kW",
+ "device": "ChargeCore AC 22kW",
+ "version": "2026-07-09",
+ "reviewed_by": null,
+ "needs_review": true,
+ "img_verified": false,
+ "source_file": "11__HD_cấu_hình_bộ_sạc_chế_độ_OFFLINE_trụ_AC_với_DC.pdf (Phần 1)",
+ "tags": [
+  "offline",
+  "22kw",
+  "ac",
+  "nhượng quyền",
+  "home charger",
+  "upper computer",
+  "lan"
+ ],
+ "symptoms": [
+  "Trụ nhượng quyền cá nhân cần chạy offline"
+ ],
+ "see_also": [
+  "sop-02-share-lan"
+ ],
+ "materials": [
+  {
+   "n": "USB dưới 32GB",
+   "req": false
+  },
+  {
+   "n": "Cáp LAN",
+   "req": true
+  },
+  {
+   "n": "Máy tính có phần mềm Upper Computer",
+   "req": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "fw_usb",
+   "title": "Nạp firmware qua USB (cách 1)",
+   "actions": [
+    "Copy file firmware.bin vào USB",
+    "Mở trụ, cắm USB vào vị trí upfirm trên board mạch",
+    "Trụ khởi động lại: đèn LED tắt → sáng trắng → chuyển đỏ"
+   ],
+   "confirm": "Đèn LED đã chuyển đỏ",
+   "images": [
+    "img/sop-11-offline/p02_1.jpg",
+    "img/sop-11-offline/p02_2.jpg",
+    "img/sop-11-offline/p02_3.jpg",
+    "img/sop-11-offline/p02_4.jpg",
+    "img/sop-11-offline/p02_5.jpg"
+   ],
+   "note": "Nếu dùng cách 2 (qua LAN), bỏ qua bước này."
+  },
+  {
+   "id": "lan",
+   "title": "Cài đặt kết nối LAN với máy tính",
+   "actions": [
+    "Để card mạng LAN của máy tính ở chế độ DHCP",
+    "Nối cáp Ethernet từ máy tính tới cổng Ethernet của bộ sạc",
+    "Mở main.exe trong thư mục phần mềm trụ 22kW",
+    "Chờ 3–5 phút, IP 192.168.150.200 sẽ tự điền",
+    "Rút và cắm lại dây LAN; khi cổng LAN báo identifying… thì bấm Start",
+    "Chờ 1–2 phút, ChargePoint ID tự điền là kết nối thành công"
+   ],
+   "confirm": "ChargePoint ID đã tự điền",
+   "images": [
+    "img/sop-11-offline/p04_1.jpg",
+    "img/sop-11-offline/p04_2.jpg",
+    "img/sop-11-offline/p04_3.jpg",
+    "img/sop-11-offline/p04_4.jpg",
+    "img/sop-11-offline/p04_5.jpg",
+    "img/sop-11-offline/p05_1.jpg"
+   ]
+  },
+  {
+   "id": "fw_lan",
+   "title": "Nạp firmware qua LAN (cách 2)",
+   "actions": [
+    "Vào mục upload để upfirmware",
+    "Kéo file firmware.bin của trụ 22kW vào ô trống",
+    "Chọn mục OCPP và ấn OK",
+    "Chạy tới 75% thì trụ tự khởi động lại (LED đỏ tắt → trắng → đỏ)"
+   ],
+   "confirm": "Upfirm thành công",
+   "images": [
+    "img/sop-11-offline/p03_1.jpg",
+    "img/sop-11-offline/p03_2.jpg",
+    "img/sop-11-offline/p03_3.jpg",
+    "img/sop-11-offline/p03_4.jpg"
+   ],
+   "errata": "PDF viết “OCCP”, đúng là “OCPP”."
+  },
+  {
+   "id": "cfg",
+   "title": "Bật chế độ Home Charger (offline)",
+   "actions": [
+    "Vào mục Configuration",
+    "Bấm Get để đọc trạng thái hiện tại của Home Charger Plug To Charge",
+    "Gạt sang True để bật, rồi bấm Change",
+    "Chờ khoảng 20 giây"
+   ],
+   "confirm": "Giá trị đã đổi sang True",
+   "images": [
+    "img/sop-11-offline/p06_1.jpg",
+    "img/sop-11-offline/p06_2.jpg"
+   ]
+  },
+  {
+   "id": "done",
+   "title": "Nghiệm thu",
+   "actions": [
+    "Tắt phần mềm, rút cáp nối",
+    "Reset trụ",
+    "Cắm dây LAN VinFast, chờ 3–5 phút trụ lên CPO, đèn LED xanh lá",
+    "Sạc thử"
+   ],
+   "confirm": "Đèn xanh, sạc thử thành công"
+  }
+ ]
+}

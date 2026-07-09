@@ -1,0 +1,223 @@
+{
+ "name": "Sổ tay KTV ChargeCore",
+ "version": "2026-07-09",
+ "count": 11,
+ "sops": [
+  {
+   "id": "sop-07-dc-meter",
+   "type": "procedure",
+   "title": "Thay & cài đặt DC Meter",
+   "device": "Eastron DCM230",
+   "tags": [
+    "dc meter",
+    "dcm230",
+    "modbus",
+    "shunt",
+    "kwh",
+    "eastron",
+    "đồng hồ"
+   ],
+   "symptoms": [
+    "Sai kWh / sai sản lượng",
+    "Trụ mất kết nối đồng hồ đo"
+   ],
+   "source_no": 7,
+   "needs_review": false
+  },
+  {
+   "id": "sop-03-man-hinh",
+   "type": "procedure",
+   "title": "Thay màn hình QT trụ sạc",
+   "device": "Trụ ChargeCore / màn hình QT",
+   "tags": [
+    "màn hình",
+    "lcd",
+    "qt screen",
+    "silicon",
+    "thay màn"
+   ],
+   "symptoms": [
+    "Màn hình trụ vỡ / lỗi hiển thị",
+    "Nước vào màn hình"
+   ],
+   "source_no": 3,
+   "needs_review": true
+  },
+  {
+   "id": "sop-05-firmware",
+   "type": "procedure",
+   "title": "Nâng cấp Firmware OCPP & SECC",
+   "device": "Board OCPP, board SECC",
+   "tags": [
+    "firmware",
+    "upfirm",
+    "ocpp",
+    "secc",
+    "usb",
+    "update"
+   ],
+   "symptoms": [
+    "Firmware cũ cần nâng cấp",
+    "Sau khi Recovery màn hình"
+   ],
+   "source_no": 5,
+   "needs_review": true
+  },
+  {
+   "id": "sop-06-recovery",
+   "type": "procedure",
+   "title": "Recovery / phục hồi màn hình QT Screen",
+   "device": "Board QT Screen",
+   "tags": [
+    "recovery",
+    "qt screen",
+    "authorization key",
+    "phục hồi",
+    "treo logo"
+   ],
+   "symptoms": [
+    "Màn hình treo logo / không vào được giao diện",
+    "Màn hình lỗi phần mềm"
+   ],
+   "source_no": 6,
+   "needs_review": true
+  },
+  {
+   "id": "sop-08-module",
+   "type": "procedure",
+   "title": "Thay module nguồn (REC)",
+   "device": "Module ACE / Module Huawei",
+   "tags": [
+    "module",
+    "rec",
+    "powercheck",
+    "ace",
+    "huawei",
+    "e10",
+    "nguồn"
+   ],
+   "symptoms": [
+    "Module báo lỗi E10",
+    "Đèn module đỏ hoặc không sáng",
+    "Trụ sạc yếu / không đạt công suất"
+   ],
+   "source_no": 8,
+   "needs_review": true
+  },
+  {
+   "id": "sop-09-canh-bao-cua",
+   "type": "procedure",
+   "title": "Xử lý cảnh báo cửa trụ sạc",
+   "device": "Trụ 80kW ChargeCore",
+   "tags": [
+    "cảnh báo cửa",
+    "cảm biến cửa",
+    "kêu",
+    "mã lỗi",
+    "fault detection"
+   ],
+   "symptoms": [
+    "Trụ kêu liên tục",
+    "Cảnh báo cửa không hết dù đã đóng cửa"
+   ],
+   "source_no": 9,
+   "needs_review": true
+  },
+  {
+   "id": "sop-11a-offline-ac22",
+   "type": "procedure",
+   "title": "Cấu hình OFFLINE — trụ AC 22kW",
+   "device": "ChargeCore AC 22kW",
+   "tags": [
+    "offline",
+    "22kw",
+    "ac",
+    "nhượng quyền",
+    "home charger",
+    "upper computer",
+    "lan"
+   ],
+   "symptoms": [
+    "Trụ nhượng quyền cá nhân cần chạy offline"
+   ],
+   "source_no": 11,
+   "needs_review": true
+  },
+  {
+   "id": "sop-11b-offline-dc",
+   "type": "procedure",
+   "title": "Cấu hình OFFLINE — trụ DC CoreMini",
+   "device": "ChargeCore DC CoreMini",
+   "tags": [
+    "offline",
+    "coremini",
+    "dc",
+    "ocpp",
+    "firmware offline"
+   ],
+   "symptoms": [
+    "Trụ DC CoreMini cần chạy offline"
+   ],
+   "source_no": 11,
+   "needs_review": true
+  },
+  {
+   "id": "sop-02-share-lan",
+   "type": "procedure",
+   "title": "Chia mạng LAN từ máy tính sang trụ",
+   "device": "Windows 10/11",
+   "tags": [
+    "lan",
+    "ethernet",
+    "chia mạng",
+    "internet sharing",
+    "dhcp",
+    "wifi"
+   ],
+   "symptoms": [
+    "Trụ không có mạng",
+    "Cần cấp Internet tạm cho trụ từ laptop"
+   ],
+   "source_no": 2,
+   "needs_review": true
+  },
+  {
+   "id": "ref-mat-khau",
+   "type": "card",
+   "title": "Mật khẩu & mã truy cập",
+   "device": "Nhiều thiết bị",
+   "tags": [
+    "mật khẩu",
+    "password",
+    "qwert68",
+    "1000",
+    "authorization key"
+   ],
+   "symptoms": [
+    "Quên mật khẩu vào trụ"
+   ],
+   "source_no": null,
+   "needs_review": true
+  },
+  {
+   "id": "ref-phan-loai-tru",
+   "type": "table",
+   "title": "Phân loại trụ ChargeCore",
+   "device": "Trụ DC",
+   "tags": [
+    "phân loại",
+    "logo",
+    "module",
+    "ace",
+    "huawei",
+    "gạt địa chỉ"
+   ],
+   "symptoms": [
+    "Không biết trụ thuộc loại nào",
+    "Cần chọn đúng firmware"
+   ],
+   "source_no": null,
+   "needs_review": true
+  }
+ ]
+}

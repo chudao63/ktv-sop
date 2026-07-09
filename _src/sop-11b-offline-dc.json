@@ -1,0 +1,105 @@
+{
+ "id": "sop-11b-offline-dc",
+ "type": "procedure",
+ "source_no": 11,
+ "title": "Cấu hình OFFLINE — trụ DC CoreMini",
+ "device": "ChargeCore DC CoreMini",
+ "version": "2026-07-09",
+ "reviewed_by": null,
+ "needs_review": true,
+ "img_verified": false,
+ "source_file": "11__HD_cấu_hình_bộ_sạc_chế_độ_OFFLINE_trụ_AC_với_DC.pdf (Phần 2)",
+ "tags": [
+  "offline",
+  "coremini",
+  "dc",
+  "ocpp",
+  "firmware offline"
+ ],
+ "symptoms": [
+  "Trụ DC CoreMini cần chạy offline"
+ ],
+ "see_also": [
+  "sop-05-firmware"
+ ],
+ "materials": [
+  {
+   "n": "USB hoặc thẻ nhớ DƯỚI 32GB",
+   "req": true
+  }
+ ],
+ "steps": [
+  {
+   "id": "dl",
+   "title": "Tải firmware bản Offline",
+   "actions": [
+    "Mở link Drive offline mode",
+    "Chọn đúng loại trụ, tải firmware chế độ Offline",
+    "Giải nén, copy thư mục QtOcpp_file vào USB"
+   ],
+   "links": [
+    {
+     "t": "offline mode (Drive)",
+     "u": "https://drive.google.com/drive/folders/1D-spQVPTtTe7j4SSMidV3yRvLt-C8Htj"
+    }
+   ],
+   "confirm": "USB đã có QtOcpp_file"
+  },
+  {
+   "id": "flash",
+   "title": "Nạp firmware cho board OCPP",
+   "actions": [
+    "Xác nhận trụ không còn tồn lỗi (đèn LED xanh)",
+    "Tháo tấm bảo vệ, cắm USB vào vị trí cắm USB trên board QT Screen",
+    "Chờ upfirm xong, trụ tự reset",
+    "Rút USB sau khi trụ reset xong"
+   ],
+   "confirm": "Trụ đã reset xong",
+   "images": [
+    "img/sop-11-offline/p07_1.jpg"
+   ],
+   "warn": "Chỉ upfirm khi đèn LED trụ màu xanh."
+  },
+  {
+   "id": "verify_fw",
+   "title": "Xác nhận firmware có chữ OFFLINE",
+   "actions": [
+    "Ấn 3 lần vào LOGO VINFAST",
+    "Vào About → Version",
+    "Kiểm tra dòng OCPP Firmware version có hậu tố -Offline",
+    "Chụp ảnh lại"
+   ],
+   "confirm": "Version OCPP có chữ Offline",
+   "images": [
+    "img/sop-11-offline/p08_1.jpg",
+    "img/sop-11-offline/p08_2.jpg"
+   ]
+  },
+  {
+   "id": "basic",
+   "title": "Đặt cấu hình trong Settings → Basic",
+   "actions": [
+    "BẬT: Start Charging Immediately After Plug Enabled",
+    "BẬT: Authorization Mode",
+    "TẮT: Stop Tx When Offline Timeout",
+    "TẮT: Max Offline Charge Count"
+   ],
+   "confirm": "Đã đặt đúng 4 mục",
+   "images": [
+    "img/sop-11-offline/p09_1.jpg",
+    "img/sop-11-offline/p09_2.jpg"
+   ],
+   "errata": "PDF trình bày lộn: dòng “Tắt offline các chế độ sau” bị lặp 2 lần, mục 1–2 thực ra là BẬT."
+  },
+  {
+   "id": "done",
+   "title": "Nghiệm thu",
+   "actions": [
+    "Đóng cửa trụ",
+    "Xác nhận trụ xanh",
+    "Sạc thử"
+   ],
+   "confirm": "Trụ xanh, sạc được"
+  }
+ ]
+}

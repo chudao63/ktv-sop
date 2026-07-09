@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay KTV — ChargeCore</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1F33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --ink:#0B1F33; --ink2:#4A5C6E; --panel:#fff; --field:#E7EBEE; --rail:#C6CFD6;
+  --lcd-bg:#1A2129; --lcd-on:#8CE99A; --lcd-red:#FF6B6B;
+  --hazard:#FFC300; --ok:#0F8A5F; --stop:#C1352B;
+  --sh:0 1px 0 rgba(11,31,51,.07), 0 6px 20px rgba(11,31,51,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--field);color:var(--ink);
+ font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{padding:16px 18px 12px;background:var(--panel);border-bottom:1px solid var(--rail);
+ position:sticky;top:0;z-index:5}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+h1{margin:3px 0 0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+main{flex:1;padding:16px}
+.card{background:var(--panel);border-radius:14px;box-shadow:var(--sh);overflow:hidden;margin-bottom:12px}
+h2{margin:6px 0 0;font-size:20px;line-height:1.25}
+p{margin:0 0 12px} .lede{color:var(--ink2)}
+
+/* home */
+#q{width:100%;padding:15px 16px;border:2px solid var(--rail);border-radius:12px;font:16px inherit;background:#fff}
+#q:focus{outline:none;border-color:var(--ink)}
+.sect{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:700;margin:20px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 13px;border:1.5px solid var(--rail);background:#fff;border-radius:99px;
+ font:600 13px inherit;color:var(--ink2);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;background:#fff;border:0;
+ border-bottom:1px solid var(--field);text-align:left;font:inherit;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:15px;font-weight:700}
+.row .t small{color:var(--ink2);font-size:12.5px}
+.badge{font:700 10px/1 inherit;letter-spacing:.06em;text-transform:uppercase;
+ padding:5px 7px;border-radius:5px;white-space:nowrap}
+.b-proc{background:#EAF3FF;color:#1D4E89} .b-card{background:#F1EDFB;color:#5A3FA0}
+.b-table{background:#E9F6F1;color:#0F6B4F}
+.flag{font-size:11px;color:#8A6D00;background:#FFF6DA;padding:3px 6px;border-radius:4px;font-weight:700}
+.empty{padding:30px 18px;text-align:center;color:var(--ink2)}
+
+/* step */
+.stepno{font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--ink2)}
+.rail{display:flex;gap:3px;margin-top:12px}
+.tick{flex:1;height:5px;border-radius:99px;background:var(--rail)}
+.tick.done{background:var(--ok)} .tick.now{background:var(--ink)}
+.body{padding:14px 18px 18px}
+.head{padding:16px 18px 0}
+ol.sub{margin:0 0 12px;padding-left:20px} ol.sub li{margin-bottom:7px}
+kbd{display:inline-block;min-width:26px;text-align:center;background:var(--ink);color:#fff;
+ border-radius:6px;font:700 13px/22px ui-monospace,Menlo,monospace;padding:0 6px}
+.lcd{background:var(--lcd-bg);border-radius:10px;padding:16px 12px;margin:0 0 14px;text-align:center;
+ box-shadow:inset 0 2px 10px rgba(0,0,0,.5)}
+.lcd-cap{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6B7A88;margin-bottom:9px;font-weight:700}
+.seg{font:700 32px/1 ui-monospace,"DejaVu Sans Mono",Menlo,monospace;letter-spacing:.13em;
+ color:var(--lcd-on);text-shadow:0 0 14px rgba(140,233,154,.4)}
+.seg hot{color:var(--lcd-red);text-shadow:0 0 14px rgba(255,107,107,.5)}
+.gal{display:grid;gap:8px;margin:0 0 14px}
+.gal.n2{grid-template-columns:1fr 1fr} .gal.n3{grid-template-columns:1fr 1fr 1fr}
+.gal img{width:100%;border-radius:9px;border:1px solid var(--rail);background:#fff;display:block;cursor:zoom-in}
+.note{border-left:4px solid var(--rail);padding:10px 12px;border-radius:0 8px 8px 0;background:#F4F7F9;
+ font-size:14px;margin:0 0 12px}
+.note.warn{border-color:var(--hazard);background:#FFF9E6}
+.note.stop{border-color:var(--stop);background:#FDF0EF}
+.note.errata{border-color:#7A5CC6;background:#F4F0FC;font-size:13px}
+.note strong{display:block;margin-bottom:2px}
+.note a{color:inherit}
+.mats label{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--field);cursor:pointer}
+.mats input{width:22px;height:22px;margin:0;flex:none}
+.req{color:var(--stop);font-weight:700;font-size:12px}
+.pick{display:flex;gap:10px;margin:0 0 14px}
+.pick button{flex:1;padding:14px 8px;border:2px solid var(--rail);background:#fff;border-radius:10px;
+ font:700 15px inherit;color:var(--ink2);cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.acts{display:flex;flex-direction:column;gap:8px;padding:0 18px 18px}
+button.act{width:100%;padding:16px;border:0;border-radius:12px;font:700 16px inherit;cursor:pointer}
+.go{background:var(--ok);color:#fff} .go:disabled{background:var(--rail);color:#8A97A3}
+.no{background:#fff;color:var(--stop);border:2px solid var(--stop)}
+.lnk{background:none;border:0;color:var(--ink2);font:600 14px inherit;padding:12px;cursor:pointer;text-decoration:underline}
+.fix{display:none;padding:0 18px 18px} .fix.on{display:block}
+.fix-in{background:#FDF0EF;border-radius:12px;padding:14px 16px}
+.fix h3{margin:0 0 8px;font-size:15px;color:var(--stop)}
+.fix ul{margin:0;padding-left:18px;font-size:14px} .fix li{margin-bottom:6px}
+textarea{width:100%;border:1.5px solid var(--rail);border-radius:9px;padding:10px;font:14px inherit;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--field)}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+tbody tr:nth-child(odd){background:#FAFBFC}
+.blk h3{margin:16px 0 6px;font-size:14px;letter-spacing:.02em}
+pre.log{text-align:left;background:var(--lcd-bg);color:#D3DCE4;border-radius:10px;padding:14px;
+ font:12px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:14px 0}
+.mark{width:54px;height:54px;border-radius:50%;background:var(--ok);color:#fff;font-size:29px;line-height:54px;margin:0 auto 12px}
+#lb{position:fixed;inset:0;background:rgba(6,14,22,.94);display:none;z-index:50;
+ align-items:center;justify-content:center;padding:12px}
+#lb.on{display:flex} #lb img{max-width:100%;max-height:100%;border-radius:8px}
+button:focus-visible{outline:3px solid #2F80ED;outline-offset:2px}
+#off{display:none;background:var(--hazard);color:#3D2E00;font:700 13px inherit;
+ text-align:center;padding:8px 12px}
+#off.on{display:block}
+.dl{padding:14px 16px}
+.dl .bar{height:8px;border-radius:99px;background:var(--field);overflow:hidden;margin:10px 0 6px}
+.dl .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+.dl small{color:var(--ink2);font-size:12.5px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="off">Đang ngoại tuyến — chữ vẫn đọc được, ảnh chưa tải sẽ không hiện</div>
+  <header>
+    <div class="eyebrow" id="crumb">ChargeCore · Sổ tay hiện trường</div>
+    <h1 id="h1">Sổ tay KTV</h1>
+    <div class="rail" id="rail" hidden></div>
+  </header>
+  <main id="app"></main>
+</div>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+
+<script>
+const DB = __DATA__;
+const $ = s => document.querySelector(s);
+const app = $('#app'), rail = $('#rail');
+const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const KEY = 'ktv-sop-v1';
+
+let cur=null, i=0, vars={}, trail=[], notes={};
+
+/* ---------- lưu / khôi phục ---------- */
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(
+  cur ? {id:cur.id,i,vars,trail,notes} : {})); }catch(e){} };
+const load = () => { try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } };
+
+/* ---------- trang chủ ---------- */
+const SYMS = [...new Set(DB.sops.flatMap(s=>s.symptoms||[]))];
+
+function home(){
+  cur=null; rail.hidden=true; $('#h1').textContent='Sổ tay KTV';
+  $('#crumb').textContent='ChargeCore · Sổ tay hiện trường';
+  const r = load();
+  const resume = r.id && DB.sops.find(s=>s.id===r.id)
+    ? `<div class="card" style="padding:14px 16px">
+         <div class="sect" style="margin:0 0 8px">Đang làm dở</div>
+         <button class="act go" onclick="open_('${r.id}',true)">Tiếp tục: ${esc(DB.sops.find(s=>s.id===r.id).title)}</button>
+         <button class="lnk" style="width:100%" onclick="localStorage.removeItem('${KEY}');home()">Bỏ, bắt đầu lại</button>
+       </div>` : '';
+
+  app.innerHTML = `
+    ${resume}
+    <input id="q" type="search" placeholder="Tìm: meter, silicon, E10, offline…" autocomplete="off">
+    <div class="sect">Triệu chứng</div>
+    <div class="chips" id="syms">${SYMS.map((s,k)=>
+      `<button class="chip" data-s="${k}" aria-pressed="false">${esc(s)}</button>`).join('')}</div>
+    <div class="sect">Tài liệu (<span id="cnt"></span>)</div>
+    <div class="card" id="list"></div>
+    <div class="sect">Dùng offline</div>
+    <div class="card dl">
+      <b id="dlstate">Đang kiểm tra…</b>
+      <div class="bar"><i id="dlbar"></i></div>
+      <small id="dlnote"></small>
+      <button class="act go" id="dlgo" style="margin-top:10px" hidden>Tải toàn bộ ảnh về máy</button>
+    </div>`;
+
+  const list = $('#list'), q = $('#q');
+  let sym = null;
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const hits = DB.sops.filter(s=>{
+      if(sym!==null && !(s.symptoms||[]).includes(SYMS[sym])) return false;
+      if(!t) return true;
+      return (s.title+' '+s.device+' '+(s.tags||[]).join(' ')+' '+(s.symptoms||[]).join(' '))
+        .toLowerCase().includes(t);
+    });
+    $('#cnt').textContent = hits.length;
+    list.innerHTML = hits.length ? hits.map(s=>`
+      <button class="row" onclick="open_('${s.id}')">
+        <span class="badge b-${s.type==='procedure'?'proc':s.type}">${
+          s.type==='procedure'?'Quy trình':s.type==='card'?'Tra cứu':'Bảng'}</span>
+        <span class="t"><b>${esc(s.title)}</b><small>${esc(s.device)}${
+          s.source_no?' · SOP '+s.source_no:''}</small></span>
+        ${s.needs_review?'<span class="flag">chưa duyệt</span>':''}
+      </button>`).join('') : '<div class="empty">Không tìm thấy tài liệu nào.</div>';
+  };
+  q.oninput = draw;
+  $('#syms').onclick = e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    const k = +b.dataset.s; sym = (sym===k) ? null : k;
+    [...$('#syms').children].forEach(c=>c.setAttribute('aria-pressed', +c.dataset.s===sym));
+    draw();
+  };
+  draw();
+  offlinePanel();
+}
+
+/* ---------- offline: đếm ảnh đã cache, tải trước hàng loạt ---------- */
+const IMG_CACHE = 'ktv-img-v1';
+
+function allImages(){
+  const out = new Set();
+  Object.values(DB.data).forEach(s => {
+    (s.images||[]).forEach(u => out.add(u));
+    (s.steps||[]).forEach(st => (st.images||[]).forEach(u => out.add(u)));
+  });
+  return [...out];
+}
+
+async function offlinePanel(){
+  const st=$('#dlstate'), bar=$('#dlbar'), note=$('#dlnote'), go=$('#dlgo');
+  if(!st) return;
+  if(!('caches' in window)){
+    st.textContent = 'Trình duyệt không hỗ trợ offline';
+    note.textContent = 'Mở bằng Chrome hoặc Safari.'; return;
+  }
+  const imgs = allImages();
+  const c = await caches.open(IMG_CACHE);
+  const have = (await Promise.all(imgs.map(u => c.match(u)))).filter(Boolean).length;
+  const pct = imgs.length ? Math.round(have/imgs.length*100) : 100;
+
+  bar.style.width = pct + '%';
+  st.textContent = have === imgs.length ? 'Đã sẵn sàng dùng offline'
+                                        : `Đã tải ${have} / ${imgs.length} ảnh`;
+  note.textContent = have === imgs.length
+    ? 'Toàn bộ chữ và ảnh đã nằm trên máy.'
+    : 'Chữ của cả sổ tay đã có sẵn offline. Nên tải ảnh khi đang ở nơi có wifi.';
+  go.hidden = have === imgs.length;
+
+  go.onclick = async () => {
+    go.disabled = true;
+    let done = 0, fail = 0;
+    for(const u of imgs){
+      try{ if(!(await c.match(u))) await c.add(u); }catch(e){ fail++; }
+      done++;
+      bar.style.width = Math.round(done/imgs.length*100) + '%';
+      st.textContent = `Đang tải ${done} / ${imgs.length}…`;
+    }
+    st.textContent = fail ? `Xong, ${fail} ảnh lỗi` : 'Đã sẵn sàng dùng offline';
+    note.textContent = fail ? 'Kết nối lại rồi bấm tải tiếp.' : 'Toàn bộ chữ và ảnh đã nằm trên máy.';
+    go.hidden = !fail; go.disabled = false;
+  };
+}
+
+/* ---------- trạng thái mạng + đăng ký service worker ---------- */
+const netFlag = () => $('#off').classList.toggle('on', !navigator.onLine);
+addEventListener('online', netFlag); addEventListener('offline', netFlag); netFlag();
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+/* ---------- mở 1 SOP ---------- */
+function open_(id, resume){
+  cur = DB.data[id];
+  const r = load();
+  if(resume && r.id===id){ i=r.i; vars=r.vars||{}; trail=r.trail||[]; notes=r.notes||{}; }
+  else { i=0; vars={}; trail=[]; notes={}; }
+  $('#h1').textContent = cur.title;
+  $('#crumb').innerHTML = `<span style="cursor:pointer;text-decoration:underline" onclick="home()">← Sổ tay</span>`;
+  cur.type==='procedure' ? proc() : cur.type==='card' ? cardView() : tableView();
+}
+
+/* ---------- helpers ---------- */
+const gal = imgs => !imgs||!imgs.length ? '' :
+  `<div class="gal ${imgs.length===2?'n2':imgs.length>=3?'n3':''}">${
+    imgs.map(u=>`<img loading="lazy" src="${u}" alt="" onclick="zoom(this.src)">`).join('')}</div>`;
+const zoom = src => { $('#lbimg').src=src; $('#lb').classList.add('on'); };
+
+const lcd = raw => {
+  const txt = raw.replace(/\{(\w+):([^}]+)\}/g, (_,v,map)=>{
+    const m = Object.fromEntries(map.split(',').map(p=>p.split('=')));
+    return m[vars[v]] ?? '?';
+  });
+  return `<div class="lcd"><div class="lcd-cap">Màn hình phải hiện</div><div class="seg">${txt}</div></div>`;
+};
+
+/* ---------- quy trình ---------- */
+const steps = () => (cur.steps||[]).filter(s=>
+  !s.when || Object.entries(s.when).every(([k,v])=>vars[k]===v));
+
+function needVars(){ return (cur.vars||[]).filter(v=>!vars[v.id]); }
+const needPrep = () => !!((cur.vars||[]).length || cur.materials || cur.source_warning || cur.needs_review);
+
+function proc(){
+  if(i===0 && !needPrep()) i = 1;      // không có màn hình chuẩn bị -> vào thẳng bước 1
+  const S = steps();
+  // trang mở đầu: biến + vật tư + cảnh báo nguồn
+  if(i===0){
+    rail.hidden = true;
+    app.innerHTML = `<div class="card"><div class="head">
+      <div class="stepno">CHUẨN BỊ</div><h2>Trước khi bắt đầu</h2></div>
+      <div class="body">
+        ${cur.source_warning?`<div class="note stop"><strong>Tài liệu chưa kiểm chứng</strong>${esc(cur.source_warning)}</div>`:''}
+        ${cur.needs_review?`<div class="note warn"><strong>Bản nháp</strong>Nội dung sinh tự động từ tài liệu gốc, chưa có kỹ sư duyệt. Đối chiếu với thiết bị thật.</div>`:''}
+        ${(cur.vars||[]).map(v=>`
+          <p><b>${esc(v.label)}</b></p>
+          <div class="pick" data-v="${v.id}">${v.options.map(o=>
+            `<button data-o="${o}" aria-pressed="${vars[v.id]===o}">${esc(o)}</button>`).join('')}</div>`).join('')}
+        ${cur.materials?`<p><b>Vật tư cần chuẩn bị</b></p><div class="mats">${
+          cur.materials.map((m,k)=>`<label><input type="checkbox" data-m="${k}"${m.req?'':' checked'}>
+            <span>${esc(m.n)} ${m.req?'<span class="req">bắt buộc</span>':''}</span></label>`).join('')}</div>`:''}
+      </div>
+      <div class="acts"><button class="act go" id="go">Bắt đầu</button></div></div>`;
+
+    app.querySelectorAll('.pick').forEach(p=>p.onclick=e=>{
+      const b=e.target.closest('button'); if(!b) return;
+      vars[p.dataset.v]=b.dataset.o; save(); proc();
+    });
+    const chk = () => $('#go').disabled = needVars().length ||
+      [...app.querySelectorAll('.mats input')].some(c=>!c.checked);
+    app.querySelectorAll('.mats input').forEach(c=>c.onchange=chk); chk();
+    $('#go').onclick = () => { i=1; save(); proc(); };
+    return;
+  }
+
+  const n = Math.max(i-1,0), s = S[n];
+  if(!s) return finish();
+
+  rail.hidden = false;
+  rail.innerHTML = S.map((_,k)=>`<div class="tick ${k<n?'done':k===n?'now':''}"></div>`).join('');
+
+  app.innerHTML = `<div class="card">
+    <div class="head"><div class="stepno">BƯỚC ${n+1} / ${S.length}</div><h2>${esc(s.title)}</h2></div>
+    <div class="body">
+      ${s.safety?`<div class="note stop"><strong>An toàn điện</strong>Không thao tác khi còn điện.</div>`:''}
+      ${s.warn?`<div class="note warn"><strong>Chú ý</strong>${esc(s.warn)}</div>`:''}
+      ${s.note?`<p class="lede">${esc(s.note)}</p>`:''}
+      ${s.actions?`<ol class="sub">${s.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>`:''}
+      ${s.lcd?lcd(s.lcd):''}
+      ${gal(s.images)}
+      ${(s.links||[]).map(l=>`<div class="note"><a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a></div>`).join('')}
+      ${s.errata?`<div class="note errata"><strong>Sai sót trong tài liệu gốc</strong>${esc(s.errata)}</div>`:''}
+      ${s.goto?`<div class="note"><strong>Bước tiếp theo ở SOP khác</strong>
+        <button class="lnk" style="padding:4px 0" onclick="open_('${s.goto}')">Mở ${esc(DB.data[s.goto].title)}</button></div>`:''}
+      <textarea rows="2" id="nt" placeholder="Ghi chú của bạn cho bước này…">${esc(notes[s.id]||'')}</textarea>
+    </div>
+    <div class="acts">
+      <button class="act go" id="go">${esc(s.confirm||'Đã xong')}</button>
+      <button class="act no" id="no">Không đúng / Gặp lỗi</button>
+      ${i>1?'<button class="lnk" id="back">← Quay lại bước trước</button>':''}
+    </div>
+    ${s.fix?`<div class="fix" id="fix"><div class="fix-in"><h3>${esc(s.fix.h)}</h3>
+      <ul>${s.fix.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:''}
+  </div>`;
+
+  $('#nt').oninput = e => { notes[s.id]=e.target.value; save(); };
+  $('#go').onclick = () => {
+    trail[n] = `${new Date().toLocaleTimeString('vi-VN')}  ${s.title} — OK${notes[s.id]?'  // '+notes[s.id]:''}`;
+    i++; save(); proc(); window.scrollTo(0,0);
+  };
+  $('#no').onclick = () => {
+    const f=$('#fix');
+    f ? f.classList.toggle('on')
+      : alert('Tài liệu gốc không có hướng xử lý cho bước này. Chụp ảnh và báo CSE khu vực.');
+  };
+  if($('#back')) $('#back').onclick = () => { i--; save(); proc(); };
+  window.scrollTo(0,0);
+}
+
+function finish(){
+  rail.innerHTML = steps().map(()=>'<div class="tick done"></div>').join('');
+  const log = [`${cur.title}  (${cur.id})`,
+    `Ngày: ${new Date().toLocaleString('vi-VN')}`,
+    ...(cur.vars||[]).map(v=>`${v.label} ${vars[v.id]}`), '',
+    ...trail.filter(Boolean)].join('\n');
+  app.innerHTML = `<div class="card"><div class="body" style="text-align:center;padding:26px 18px">
+    <div class="mark">✓</div><h2>Hoàn tất ${steps().length}/${steps().length} bước</h2>
+    <p class="lede">Dán biên bản dưới đây vào ghi chú của case trên VOMS.</p>
+    <pre class="log" id="log">${esc(log)}</pre>
+    <button class="act go" id="cp">Sao chép biên bản</button>
+    <button class="lnk" onclick="localStorage.removeItem('${KEY}');home()">Về sổ tay</button>
+  </div></div>`;
+  $('#cp').onclick = async () => {
+    try{ await navigator.clipboard.writeText(log); $('#cp').textContent='Đã sao chép'; }
+    catch{ const r=document.createRange(); r.selectNode($('#log'));
+      getSelection().removeAllRanges(); getSelection().addRange(r);
+      $('#cp').textContent='Đã bôi đen — nhấn giữ để copy'; }
+  };
+  localStorage.removeItem(KEY);
+}
+
+/* ---------- thẻ tra cứu ---------- */
+function cardView(){
+  rail.hidden=true;
+  app.innerHTML = `<div class="card"><div class="body">
+    ${cur.needs_review?'<div class="note warn"><strong>Bản nháp</strong>Chưa có kỹ sư duyệt.</div>':''}
+    ${cur.warn?`<div class="note stop"><strong>Bảo mật</strong>${esc(cur.warn)}</div>`:''}
+    ${(cur.blocks||[]).map(b=>`<div class="blk"><h3>${esc(b.h)}</h3><table><tbody>${
+      b.rows.map(r=>`<tr><td style="color:var(--ink2);width:45%">${esc(r[0])}</td>
+        <td><b>${esc(r[1])}</b></td></tr>`).join('')}</tbody></table></div>`).join('')}
+  </div><div class="acts"><button class="act go" onclick="home()">Về sổ tay</button></div></div>`;
+}
+
+/* ---------- bảng ---------- */
+function tableView(){
+  rail.hidden=true;
+  app.innerHTML = `<div class="card"><div class="body">
+    ${cur.intro?`<p class="lede">${esc(cur.intro)}</p>`:''}
+    <table><thead><tr>${cur.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+    <tbody>${cur.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    ${gal(cur.images)}
+    ${cur.used_by?`<div class="note"><strong>Dùng trong</strong>${cur.used_by.map(u=>
+      `<button class="lnk" style="padding:2px 0;display:block" onclick="open_('${u}')">${esc(DB.data[u].title)}</button>`).join('')}</div>`:''}
+  </div><div class="acts"><button class="act go" onclick="home()">Về sổ tay</button></div></div>`;
+}
+
+home();
+</script>
+</body>
+</html>
